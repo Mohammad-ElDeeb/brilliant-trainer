@@ -997,19 +997,36 @@ main {
 #views > section[data-view="training"].active {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 12px 18px;
+  gap: 6px;
+  padding: 8px 8px 110px;
   min-height: 100%;
 }
 
-/* Pin controls to the bottom so they're always reachable */
+/* Pin controls above nav bar (always reachable, no overlap) */
 #controls {
-  position: sticky;
-  bottom: 0;
-  background: linear-gradient(180deg, transparent 0%, var(--bg-main) 25%, var(--bg-main) 100%);
-  margin: 0 -12px -18px;
-  padding: 10px 12px 18px;
-  z-index: 5;
+  position: fixed;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 636px;
+  padding: 10px 12px;
+  background: var(--bg-main);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 8px;
+  z-index: 45;
+  box-sizing: border-box;
+}
+
+@media (min-width: 900px) {
+  #controls {
+    bottom: 20px;
+    left: calc(220px + 50%);
+    transform: translateX(-50%);
+    width: calc(100% - 260px);
+    max-width: 636px;
+  }
 }
 
 /* Bottom padding so content isn't hidden behind the bottom nav on mobile */
@@ -1094,3 +1111,15 @@ body { padding-bottom: 68px; }
 .arena-hud button.hud-pill svg {
   width: 14px; height: 14px;
 }
+
+/* ═══ Compact training layout (fits mobile without overlap) ═══ */
+#view-game .player-bar { padding: 6px 12px; font-size: 12px; }
+#view-game .pb-avatar, #view-game .pb-queen { width: 22px; height: 22px; }
+#view-game .pb-name { font-size: 12px; }
+#view-game .pb-elo { font-size: 11px; }
+#view-game .pb-result { font-size: 10px; padding: 2px 6px; }
+#view-game #meta-line { font-size: 11px; padding: 0 2px; }
+#view-game #prompt { font-size: 13px; padding: 4px 0; min-height: 20px; }
+#view-game #controls { padding: 6px 10px; }
+#view-game #controls .btn { padding: 9px 10px; font-size: 13px; }
+#view-game .btn .ic { width: 16px; height: 16px; }
