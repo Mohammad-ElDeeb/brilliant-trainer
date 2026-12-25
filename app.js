@@ -1020,6 +1020,7 @@ function updateHud() {
 }
 
 // ────────────────────────── Menu ──────────────────────────
+const APP_VERSION = "v5-2026-12-25";
 function openMenu() {
   show("menu");
   document.getElementById("diff-select").value = state.selectedDiff;
@@ -1028,7 +1029,7 @@ function openMenu() {
   const themeSel = document.getElementById("theme-select");
   if (themeSel) themeSel.value = document.documentElement.getAttribute("data-board") || "default";
   const seen = Object.keys(state.progress.seen).length;
-  document.getElementById("stat-line").textContent = "Seen: " + seen + " / " + state.index.length + " positions";
+  document.getElementById("stat-line").textContent = "Seen: " + seen + " / " + state.index.length + " positions · " + APP_VERSION;
 }
 function closeMenu() {
   state.selectedDiff = document.getElementById("diff-select").value;
