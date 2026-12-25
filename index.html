@@ -1,0 +1,89 @@
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#312e2b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Brilliant Trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="hud">
+      <span id="xp" title="XP">⚡ 0</span>
+      <span id="streak" title="Streak">🔥 0</span>
+      <span id="level" title="Level">Lv 1</span>
+    </div>
+    <button id="menu-btn" aria-label="Menu">☰</button>
+  </header>
+
+  <main id="main">
+    <div id="game-info">
+      <div class="players">
+        <span class="p white"><span class="dot w"></span><b id="white-name">?</b></span>
+        <span class="result" id="game-result">*</span>
+        <span class="p black"><span class="dot b"></span><b id="black-name">?</b></span>
+      </div>
+      <div class="meta" id="game-meta"></div>
+    </div>
+    <div id="prompt">White to move — find the best move</div>
+
+    <div id="board-wrap">
+      <div id="board"></div>
+      <div id="board-overlay"></div>
+      <div id="coord-files" class="coords"></div>
+      <div id="coord-ranks" class="coords"></div>
+    </div>
+
+    <div id="verdict" class="hidden"></div>
+
+    <div id="explanation" class="hidden"></div>
+
+    <div id="controls">
+      <button id="hint-btn" class="btn secondary">💡 Hint</button>
+      <button id="reveal-btn" class="btn secondary">👁 Solution</button>
+      <button id="next-btn" class="btn primary hidden">Next →</button>
+    </div>
+  </main>
+
+  <div id="menu" class="hidden">
+    <div class="menu-panel">
+      <h2>Settings</h2>
+      <label>Difficulty
+        <select id="diff-select">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard" selected>Hard</option>
+          <option value="expert">Expert</option>
+          <option value="all">Mixed</option>
+        </select>
+      </label>
+      <label>Motif
+        <select id="motif-select">
+          <option value="all">All</option>
+          <option value="queen_sac">Queen sac</option>
+          <option value="rook_sac">Rook sac</option>
+          <option value="minor_sac">Minor sac</option>
+          <option value="pawn_sac">Pawn sac</option>
+          <option value="quiet">Quiet</option>
+          <option value="capture">Capture</option>
+        </select>
+      </label>
+      <div class="menu-actions">
+        <button id="export-btn" class="btn secondary">⬇ Export progress</button>
+        <button id="import-btn" class="btn secondary">⬆ Import</button>
+        <input type="file" id="import-file" accept=".json" style="display:none">
+        <button id="close-menu" class="btn primary">Done</button>
+      </div>
+      <p class="stat-line" id="stat-line"></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
