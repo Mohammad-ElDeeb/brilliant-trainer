@@ -1,6 +1,3 @@
-
-
-
 import { Chess } from "./lib/chess.js.min.js";
 
 // ────────────────────────── Constants ──────────────────────────
@@ -32,7 +29,6 @@ class Sfx {
   move() { this._tone(440, 0.06, "triangle", 0.15); }
   capture() { this._tone(330, 0.08, "square", 0.18); this._tone(220, 0.05, "triangle", 0.12, 0.02); }
   brilliant() {
-    // bright ascending arpeggio
     this._tone(523.25, 0.12, "triangle", 0.2, 0);
     this._tone(659.25, 0.12, "triangle", 0.2, 0.08);
     this._tone(783.99, 0.12, "triangle", 0.2, 0.16);
@@ -45,33 +41,51 @@ const sfx = new Sfx();
 
 // ────────────────────────── IndexedDB ──────────────────────────
 const DB_NAME = "brilliant-trainer";
-const DB_VERSION = 1;
-const STORE = "progress";
+const DB_VERSION = 2;
+const STORES = ["progress", "history", "saved"];
 
 function openDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);
     req.onupgradeneeded = () => {
       const db = req.result;
-      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      for (const s of STORES) {
+        if (!db.objectStoreNames.contains(s)) db.createObjectStore(s);
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
 }
 
-async function dbGet(key) {
+async function dbGet(store, key) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readonly").objectStore(STORE).get(key);
+    const tx = db.transaction(store, "readonly").objectStore(store).get(key);
     tx.onsuccess = () => resolve(tx.result);
     tx.onerror = () => reject(tx.error);
   });
 }
-async function dbSet(key, value) {
+async function dbSet(store, key, value) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite").objectStore(STORE).put(value, key);
+    const tx = db.transaction(store, "readwrite").objectStore(store).put(value, key);
+    tx.onsuccess = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function dbGetAll(store) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, "readonly").objectStore(store).getAll();
+    tx.onsuccess = () => resolve(tx.result);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function dbDelete(store, key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, "readwrite").objectStore(store).delete(key);
     tx.onsuccess = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
@@ -79,10 +93,10 @@ async function dbSet(key, value) {
 
 // ────────────────────────── State ──────────────────────────
 const state = {
-  index: [],         // [[diff, motif, rating, tc], ...]
-  chunkCache: new Map(), // chunkIdx -> positions array
-  pool: [],          // currently filtered global indices
-  current: null,     // { globalIdx, pos }
+  index: [],
+  chunkCache: new Map(),
+  pool: [],
+  current: null,
   game: null,
   userMoves: [],
   attempts: 0,
@@ -92,11 +106,18 @@ const state = {
   lastMove: null,
   selectedDiff: "hard",
   selectedMotif: "all",
+  selectedPlayer: "all",
+  heatmapOn: false,
+  analysis: null,
+  players: [],
+  userColor: "w",
+  _currentKey: null,
+  _suppressClickUntil: 0,
   progress: {
     xp: 0,
     streak: 0,
     level: 1,
-    seen: {},        // globalIdx -> { ok: bool, fails: int, last: timestamp }
+    seen: {},
   },
 };
 
@@ -129,7 +150,6 @@ function squareName(sq, flip) {
   return f + r;
 }
 
-// Convert algebraic to board idx (a1=0, h1=7, a8=56, h8=63)
 function algToIdx(alg) {
   const f = "abcdefgh".indexOf(alg[0]);
   const r = parseInt(alg[1], 10) - 1;
@@ -140,11 +160,34 @@ function algToIdx(alg) {
 async function loadIndex() {
   const res = await fetch("data/index.json");
   state.index = await res.json();
+  try {
+    const pres = await fetch("data/players.json");
+    state.players = await pres.json();
+  } catch (e) { state.players = []; }
+  const sel = document.getElementById("player-select");
+  if (sel) {
+    sel.innerHTML = '<option value="all">All</option>';
+    for (const p of state.players) {
+      const o = document.createElement("option");
+      o.value = p.name;
+      o.textContent = p.name + " (" + p.count + ")";
+      sel.appendChild(o);
+    }
+  }
+}
+
+async function loadAnalysis() {
+  if (state.analysis) return state.analysis;
+  try {
+    const res = await fetch("data/analysis.json");
+    state.analysis = await res.json();
+  } catch (e) { state.analysis = null; }
+  return state.analysis;
 }
 
 async function getChunk(chunkIdx) {
   if (state.chunkCache.has(chunkIdx)) return state.chunkCache.get(chunkIdx);
-  const res = await fetch(`data/chunks/pos_${String(chunkIdx).padStart(3, "0")}.json`);
+  const res = await fetch("data/chunks/pos_" + String(chunkIdx).padStart(3, "0") + ".json");
   const arr = await res.json();
   state.chunkCache.set(chunkIdx, arr);
   return arr;
@@ -161,11 +204,19 @@ async function getPosition(globalIdx) {
 function buildPool() {
   const dIdx = state.selectedDiff === "all" ? null : DIFFS.indexOf(state.selectedDiff);
   const mIdx = state.selectedMotif === "all" ? null : MOTIFS.indexOf(state.selectedMotif);
+  let pIdx = null;
+  if (state.selectedPlayer !== "all" && state.players.length) {
+    const p = state.players.find(x => x.name === state.selectedPlayer);
+    if (p) pIdx = p.id;
+  }
   const pool = [];
   for (let i = 0; i < state.index.length; i++) {
-    const [d, m] = state.index[i];
+    const entry = state.index[i];
+    const d = entry[0], m = entry[1];
+    const pi = entry.length >= 5 ? entry[4] : null;
     if (dIdx !== null && d !== dIdx) continue;
     if (mIdx !== null && m !== mIdx) continue;
+    if (pIdx !== null && pi !== pIdx) continue;
     pool.push(i);
   }
   state.pool = pool;
@@ -180,12 +231,11 @@ function isFlipped() {
 
 function renderBoard() {
   const fen = state.game.fen();
-  const flipped = isFlipped(fen);
+  const flipped = isFlipped();
   const placement = fen.split(" ")[0];
   const ranks = placement.split("/");
 
   boardEl.innerHTML = "";
-  const cells = []; // 64 entries in visual order
 
   for (let vr = 0; vr < 8; vr++) {
     const rankIdx = flipped ? 7 - vr : vr;
@@ -198,7 +248,7 @@ function renderBoard() {
     }
     for (let vf = 0; vf < 8; vf++) {
       const fileIdx = flipped ? 7 - vf : vf;
-      const sq = (7 - rankIdx) * 8 + fileIdx; // a1=0
+      const sq = (7 - rankIdx) * 8 + fileIdx;
       const piece = expanded[fileIdx];
       const isLight = (rankIdx + fileIdx) % 2 === 1;
       const cell = document.createElement("div");
@@ -209,7 +259,7 @@ function renderBoard() {
       if (piece) {
         const img = document.createElement("img");
         const color = piece === piece.toUpperCase() ? "w" : "b";
-        img.src = `assets/pieces/${color}${piece.toUpperCase()}.svg`;
+        img.src = "assets/pieces/" + color + piece.toUpperCase() + ".svg";
         img.alt = piece;
         img.draggable = false;
         cell.appendChild(img);
@@ -220,12 +270,12 @@ function renderBoard() {
         onSquareClick(sq);
       });
       boardEl.appendChild(cell);
-      cells.push(cell);
     }
   }
 
   applyBoardHighlights();
   renderCoords(flipped);
+  if (state.heatmapOn) paintHeatmap();
 }
 
 function renderCoords(flipped) {
@@ -307,7 +357,6 @@ function setupDrag() {
       ghost.style.height = rect.height + "px";
       document.body.appendChild(ghost);
       dragState.ghost = ghost;
-      // pre-highlight legal targets
       const legal = state.game.moves({ square: squareName(dragState.sq), verbose: true });
       state.selSq = dragState.sq;
       state.legalTargets = legal.map(m => algToIdx(m.to));
@@ -325,15 +374,11 @@ function setupDrag() {
     if (ds.ghost) ds.ghost.remove();
 
     if (!ds.moved) {
-      // tap: fall through to onSquareClick
       onSquareClick(ds.sq);
-      // suppress the duplicate click event the browser fires right after
       state._suppressClickUntil = Date.now() + 250;
       return;
     }
 
-    // find drop target
-    ds.ghost && ds.ghost.remove();
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const cell = el && el.closest ? el.closest(".sq") : null;
     if (cell) {
@@ -343,7 +388,6 @@ function setupDrag() {
         return;
       }
     }
-    // drop outside legal target -> clear selection
     state.selSq = null;
     state.legalTargets = [];
     applyBoardHighlights();
@@ -360,13 +404,11 @@ function setupDrag() {
 function onSquareClick(sq) {
   if (state.solved) return;
 
-  // If we have a selection and clicked a legal target → try move
   if (state.selSq !== null && state.legalTargets.includes(sq)) {
     tryMove(state.selSq, sq);
     return;
   }
 
-  // Otherwise: try to select
   const piece = state.game.get(squareName(sq));
   if (piece && piece.color === state.game.turn()) {
     state.selSq = sq;
@@ -381,7 +423,6 @@ function onSquareClick(sq) {
 
 function tryMove(fromSq, toSq) {
   const from = squareName(fromSq), to = squareName(toSq);
-  // check promotion
   let promo = undefined;
   const piece = state.game.get(from);
   if (piece && piece.type === "p") {
@@ -415,7 +456,7 @@ function evaluateMove(mv) {
   if (idx === 0) {
     if (mv.san === pos.m) {
       state.userMoves.push(mv.san);
-      state.attempts = 0; // reset for continuation
+      state.attempts = 0;
       sfx.brilliant();
       setPrompt("✓ " + pos.m + " — brilliant! Watch the continuation…", "good");
       setTimeout(playContinuation, 700);
@@ -423,7 +464,6 @@ function evaluateMove(mv) {
       handleWrongMove(mv);
     }
   } else {
-    // User continuation move: expected = cont[2*idx - 1]
     const expectedIdx = 2 * idx - 1;
     const expectedSan = cont[expectedIdx];
     if (expectedSan && mv.san === expectedSan) {
@@ -443,11 +483,9 @@ function handleWrongMove(mv) {
   state.attempts++;
   sfx.wrong();
   if (state.attempts >= 3) {
-    // reveal
     revealSolution("✗ Not the brilliant move. The solution is shown below.");
   } else {
     setPrompt("✗ " + mv.san + " is not it. Try again (" + (3 - state.attempts) + " attempts left)", "bad");
-    // undo the move visually
     state.game.undo();
     state.lastMove = null;
     renderBoard();
@@ -457,8 +495,6 @@ function handleWrongMove(mv) {
 function playContinuation() {
   const pos = state.current.pos;
   const cont = pos.c || [];
-  // After user's move at userMoves.length (post-push), auto-play opponent's reply.
-  // Opponent reply index = 2 * (userMoves.length - 1)
   const oppIdx = 2 * (state.userMoves.length - 1);
   if (oppIdx >= cont.length) {
     finishSolved();
@@ -470,7 +506,6 @@ function playContinuation() {
   if (mv && mv.captured) sfx.capture(); else sfx.move();
   state.lastMove = { from: algToIdx(mv.from), to: algToIdx(mv.to) };
   renderBoard();
-  // Check if there's a next user move to validate
   const nextUserIdx = oppIdx + 1;
   if (nextUserIdx >= cont.length) {
     setTimeout(finishSolved, 700);
@@ -490,7 +525,6 @@ function finishSolved() {
   show("next-btn");
   hide("hint-btn");
   hide("reveal-btn");
-  // mark progress
   state.progress.seen[pos.g + ":" + pos.n] = {
     ok: true,
     fails: state.attempts,
@@ -500,6 +534,18 @@ function finishSolved() {
   state.progress.streak++;
   saveProgress();
   updateHud();
+  saveHistory({
+    key: pos.g + ":" + pos.n,
+    ok: true,
+    attempts: state.attempts,
+    time: Date.now(),
+    player: pos.p || "",
+    opp: state.userColor === "w" ? pos.b : pos.w,
+    me: state.userColor === "w" ? pos.w : pos.b,
+    motif: pos.o,
+    eco: pos.e,
+    globalIdx: state.current.globalIdx,
+  });
 }
 
 function revealSolution(msg) {
@@ -508,7 +554,6 @@ function revealSolution(msg) {
   setPrompt(msg, "bad");
   setVerdict("Solution →", "retry");
   setExplanation(pos.x);
-  // Show the brilliant move on the board from original position
   state.game.load(pos.f);
   state.lastMove = null;
   try {
@@ -521,7 +566,6 @@ function revealSolution(msg) {
   show("next-btn");
   hide("hint-btn");
   hide("reveal-btn");
-  // mark progress
   state.progress.seen[pos.g + ":" + pos.n] = {
     ok: false,
     fails: state.attempts,
@@ -530,6 +574,27 @@ function revealSolution(msg) {
   state.progress.streak = 0;
   saveProgress();
   updateHud();
+  saveHistory({
+    key: pos.g + ":" + pos.n,
+    ok: false,
+    attempts: state.attempts,
+    time: Date.now(),
+    player: pos.p || "",
+    opp: state.userColor === "w" ? pos.b : pos.w,
+    me: state.userColor === "w" ? pos.w : pos.b,
+    motif: pos.o,
+    eco: pos.e,
+    globalIdx: state.current.globalIdx,
+  });
+}
+
+async function saveHistory(entry) {
+  try {
+    const all = (await dbGet("history", "all")) || [];
+    all.unshift(entry);
+    if (all.length > 1000) all.length = 1000;
+    await dbSet("history", "all", all);
+  } catch (e) { console.warn(e); }
 }
 
 // ────────────────────────── Hints ──────────────────────────
@@ -562,13 +627,11 @@ async function nextPosition() {
   state.legalTargets = [];
   state.lastMove = null;
 
-  // pick a random position from pool, preferring unseen
   const pool = state.pool;
   if (!pool.length) { setPrompt("No positions match filters.", "bad"); return; }
   let idx;
   for (let tries = 0; tries < 20; tries++) {
     idx = pool[Math.floor(Math.random() * pool.length)];
-    const key = state.index[idx];
     const pos = await getPosition(idx);
     const seenKey = pos.g + ":" + pos.n;
     if (!state.progress.seen[seenKey]) break;
@@ -578,22 +641,264 @@ async function nextPosition() {
   state.game = new Chess(pos.f);
   state.userColor = pos.f.split(" ")[1];
   state.lastMove = null;
-  // game info bar
-  document.getElementById("white-name").textContent = pos.w || "?";
-  document.getElementById("black-name").textContent = pos.b || "?";
+
+  // Player bars: top = opponent, bottom = you
+  const userIsWhite = state.userColor === "w";
+  const oppName = userIsWhite ? pos.b : pos.w;
+  const oppElo = userIsWhite ? pos.be : pos.we;
+  const meName = userIsWhite ? pos.w : pos.b;
+  const meElo = userIsWhite ? pos.we : pos.be;
+  document.getElementById("opp-name").textContent = oppName || "?";
+  document.getElementById("opp-elo").textContent = oppElo ? "(" + oppElo + ")" : "";
+  document.getElementById("me-name").textContent = meName || "?";
+  document.getElementById("me-elo").textContent = meElo ? "(" + meElo + ")" : "";
   document.getElementById("game-result").textContent = pos.res || "*";
   const metaBits = [];
   if (pos.t) metaBits.push(pos.t.charAt(0).toUpperCase() + pos.t.slice(1));
-  if (pos.tc) metaBits.push(pos.tc);
+  if (pos.eo) metaBits.push(pos.eo);
+  else if (pos.e) metaBits.push("ECO " + pos.e);
   if (pos.dt) metaBits.push(pos.dt);
-  if (pos.e) metaBits.push("ECO " + pos.e);
   document.getElementById("game-meta").textContent = metaBits.join(" · ");
+
+  // Reset save button
+  const saveBtn = document.getElementById("save-btn");
+  saveBtn.textContent = "☆";
+  saveBtn.classList.remove("saved");
+  state._currentKey = pos.g + ":" + pos.n;
+  dbGet("saved", state._currentKey).then(s => {
+    if (s) { saveBtn.textContent = "★"; saveBtn.classList.add("saved"); }
+  });
 
   state.selSq = null;
   state.legalTargets = [];
-  const side = pos.f.split(" ")[1] === "w" ? "White" : "Black";
+  const side = state.userColor === "w" ? "White" : "Black";
   setPrompt(side + " to move — find the best move", "");
   renderBoard();
+  if (state.heatmapOn) paintHeatmap();
+}
+
+// ────────────────────────── Save / Heatmap ──────────────────────────
+async function toggleSave() {
+  const pos = state.current && state.current.pos;
+  if (!pos) return;
+  const key = state._currentKey || (pos.g + ":" + pos.n);
+  const btn = document.getElementById("save-btn");
+  const existing = await dbGet("saved", key);
+  if (existing) {
+    await dbDelete("saved", key);
+    btn.textContent = "☆";
+    btn.classList.remove("saved");
+  } else {
+    await dbSet("saved", key, {
+      key, g: pos.g, n: pos.n,
+      me: state.userColor === "w" ? pos.w : pos.b,
+      opp: state.userColor === "w" ? pos.b : pos.w,
+      motif: pos.o, eco: pos.e,
+      globalIdx: state.current.globalIdx,
+    });
+    btn.textContent = "★";
+    btn.classList.add("saved");
+  }
+}
+
+async function paintHeatmap() {
+  const wrap = document.getElementById("board-wrap");
+  let overlay = wrap.querySelector(".heat-overlay");
+  if (!state.heatmapOn) { if (overlay) overlay.remove(); return; }
+  const analysis = await loadAnalysis();
+  if (!analysis) return;
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.className = "heat-overlay";
+    wrap.appendChild(overlay);
+  }
+  const heat = analysis.global ? analysis.global.to_heat : {};
+  const max = Math.max(1, ...Object.values(heat));
+  const flipped = state.userColor === "b";
+  overlay.innerHTML = "";
+  overlay.style.display = "grid";
+  overlay.style.gridTemplateColumns = "repeat(8, 1fr)";
+  overlay.style.gridTemplateRows = "repeat(8, 1fr)";
+  for (let vr = 0; vr < 8; vr++) {
+    const rankIdx = flipped ? 7 - vr : vr;
+    for (let vf = 0; vf < 8; vf++) {
+      const fileIdx = flipped ? 7 - vf : vf;
+      const sq = (7 - rankIdx) * 8 + fileIdx;
+      const v = heat[sq] || 0;
+      const cell = document.createElement("div");
+      cell.style.background = "rgba(255, 60, 60, " + (v / max * 0.6).toFixed(2) + ")";
+      overlay.appendChild(cell);
+    }
+  }
+}
+
+async function toggleHeatmap() {
+  state.heatmapOn = !state.heatmapOn;
+  document.getElementById("heatmap-btn").classList.toggle("active", state.heatmapOn);
+  await paintHeatmap();
+}
+
+// ────────────────────────── Dashboard ──────────────────────────
+function openDashboard() {
+  hide("view-game");
+  show("view-dashboard");
+  renderStats();
+}
+
+function closeDashboard() {
+  show("view-game");
+  hide("view-dashboard");
+  if (state.heatmapOn) paintHeatmap();
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+  document.querySelectorAll(".tab-content").forEach(c => c.classList.add("hidden"));
+  show("tab-" + tab);
+  if (tab === "stats") renderStats();
+  else if (tab === "players") renderPlayers();
+  else if (tab === "history") renderHistory();
+  else if (tab === "saved") renderSaved();
+}
+
+async function renderStats() {
+  const el = document.getElementById("tab-stats");
+  const hist = (await dbGet("history", "all")) || [];
+  const solved = hist.filter(h => h.ok).length;
+  const failed = hist.filter(h => !h.ok).length;
+  const total = hist.length;
+  const pct = total ? Math.round(solved / total * 100) : 0;
+  const byMotif = {};
+  for (const h of hist) {
+    const m = h.motif || "unknown";
+    if (!byMotif[m]) byMotif[m] = { ok: 0, total: 0 };
+    byMotif[m].total++;
+    if (h.ok) byMotif[m].ok++;
+  }
+  const motifRows = Object.entries(byMotif)
+    .sort((a, b) => b[1].total - a[1].total)
+    .map(([m, v]) => {
+      const p = Math.round(v.ok / v.total * 100);
+      return '<div class="stat-row"><span>' + m.replace("_", " ") + '</span><b class="' + (p >= 60 ? "good" : "bad") + '">' + v.ok + '/' + v.total + ' (' + p + '%)</b></div>';
+    }).join("");
+  el.innerHTML =
+    '<div class="stat-card">' +
+      '<div class="stat-row"><b>Total solved</b><b>' + solved + '</b></div>' +
+      '<div class="stat-row"><b>Failed / revealed</b><b class="bad">' + failed + '</b></div>' +
+      '<div class="stat-row"><b>Success rate</b><b class="' + (pct >= 60 ? "good" : "bad") + '">' + pct + '%</b></div>' +
+      '<div class="stat-row"><b>XP</b><b class="good">' + state.progress.xp + '</b></div>' +
+      '<div class="stat-row"><b>Streak</b><b class="good">' + state.progress.streak + '</b></div>' +
+      '<div class="stat-row"><b>Level</b><b>' + (Math.floor(state.progress.xp / 100) + 1) + '</b></div>' +
+    '</div>' +
+    (motifRows ? '<h3>By Motif</h3><div class="stat-card">' + motifRows + '</div>' : "");
+}
+
+function renderPlayers() {
+  const el = document.getElementById("tab-players");
+  el.innerHTML = state.players.map(p =>
+    '<div class="player-row" data-player="' + p.name + '">' +
+      '<div class="pr-left">' +
+        '<b>' + p.name + '</b>' +
+        '<span class="muted">' + p.count.toLocaleString() + ' positions</span>' +
+      '</div>' +
+      '<div class="pr-right"><span class="muted">Open →</span></div>' +
+    '</div>'
+  ).join("");
+  el.querySelectorAll(".player-row").forEach(row => {
+    row.addEventListener("click", () => renderPlayerDetail(row.dataset.player));
+  });
+}
+
+async function renderPlayerDetail(playerName) {
+  const el = document.getElementById("tab-players");
+  const analysis = await loadAnalysis();
+  const pData = analysis && analysis.players ? analysis.players[playerName] : null;
+  const p = state.players.find(x => x.name === playerName);
+  const hist = (await dbGet("history", "all")) || [];
+  const pHist = hist.filter(h => (h.player || "") === playerName);
+  const solved = pHist.filter(h => h.ok).length;
+  const total = pHist.length;
+  const pct = total ? Math.round(solved / total * 100) : 0;
+
+  let openingsHtml = "";
+  if (pData && pData.top_openings) {
+    openingsHtml = pData.top_openings.slice(0, 10).map(o =>
+      '<div class="stat-row"><span>' + (o.opening || "Unknown") + '</span><b>' + o.count + '</b></div>'
+    ).join("");
+  }
+  let repeatedHtml = "";
+  if (pData && pData.repeated_positions) {
+    repeatedHtml = pData.repeated_positions.slice(0, 5).map(r =>
+      '<div class="stat-row"><span class="muted" style="font-size:11px">' + r.fen.slice(0, 40) + '…</span><b>' + r.opponents + ' opp</b></div>'
+    ).join("");
+  }
+
+  el.innerHTML =
+    '<div class="detail-header">' +
+      '<button class="icon-btn" id="back-players">←</button>' +
+      '<h3>' + playerName + '</h3>' +
+      '<button class="btn-tiny" id="filter-player" data-player="' + playerName + '">Filter pool</button>' +
+    '</div>' +
+    '<div class="stat-card">' +
+      '<div class="stat-row"><b>Positions available</b><b>' + (p ? p.count.toLocaleString() : 0) + '</b></div>' +
+      '<div class="stat-row"><b>Your attempts</b><b>' + total + '</b></div>' +
+      '<div class="stat-row"><b>Success rate</b><b class="' + (pct >= 60 ? "good" : "bad") + '">' + pct + '%</b></div>' +
+    '</div>' +
+    (openingsHtml ? '<h3>Top Openings</h3><div class="stat-card">' + openingsHtml + '</div>' : "") +
+    (repeatedHtml ? '<h3>Repeated Positions (same FEN, different opponents)</h3><div class="stat-card">' + repeatedHtml + '</div>' : "");
+
+  document.getElementById("back-players").addEventListener("click", renderPlayers);
+  document.getElementById("filter-player").addEventListener("click", (e) => {
+    state.selectedPlayer = e.target.dataset.player;
+    buildPool();
+    closeDashboard();
+    nextPosition();
+  });
+}
+
+async function renderHistory() {
+  const el = document.getElementById("tab-history");
+  const hist = (await dbGet("history", "all")) || [];
+  if (!hist.length) {
+    el.innerHTML = '<p class="muted" style="text-align:center;padding:20px">No history yet.</p>';
+    return;
+  }
+  el.innerHTML = hist.slice(0, 200).map(h =>
+    '<div class="history-row" data-key="' + h.key + '">' +
+      '<span class="h-badge ' + (h.ok ? "solved" : "failed") + '">' + (h.ok ? "✓" : "✗") + '</span>' +
+      '<div class="pr-left">' +
+        '<span class="h-player">' + (h.me || "?") + ' vs ' + (h.opp || "?") + '</span>' +
+        '<span class="muted">' + (h.motif || "") + (h.eco ? " · " + h.eco : "") + ' · ' + (h.attempts || 0) + ' attempts</span>' +
+      '</div>' +
+      '<span class="h-time">' + new Date(h.time).toLocaleDateString() + '</span>' +
+    '</div>'
+  ).join("");
+}
+
+async function renderSaved() {
+  const el = document.getElementById("tab-saved");
+  const allSaved = await dbGetAll("saved");
+  if (!allSaved.length) {
+    el.innerHTML = '<p class="muted" style="text-align:center;padding:20px">No saved positions yet. Tap ☆ on a position.</p>';
+    return;
+  }
+  el.innerHTML = allSaved.map(s =>
+    '<div class="saved-row" data-key="' + s.key + '">' +
+      '<span class="s-badge">★</span>' +
+      '<div class="pr-left">' +
+        '<span class="s-player">' + (s.me || "?") + ' vs ' + (s.opp || "?") + '</span>' +
+        '<span class="muted">' + (s.motif || "") + ' · ' + (s.eco || "") + '</span>' +
+      '</div>' +
+      '<button class="icon-btn del-btn" data-del="' + s.key + '">🗑</button>' +
+    '</div>'
+  ).join("");
+  el.querySelectorAll(".del-btn").forEach(b => {
+    b.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await dbDelete("saved", e.target.dataset.del);
+      renderSaved();
+    });
+  });
 }
 
 // ────────────────────────── Progress persistence ──────────────────────────
@@ -601,13 +906,13 @@ let saveTimer = null;
 function saveProgress() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
-    try { await dbSet("progress", state.progress); } catch (e) { console.warn(e); }
+    try { await dbSet("progress", "progress", state.progress); } catch (e) { console.warn(e); }
   }, 300);
 }
 
 async function loadProgress() {
   try {
-    const p = await dbGet("progress");
+    const p = await dbGet("progress", "progress");
     if (p) state.progress = { ...state.progress, ...p };
   } catch (e) { console.warn(e); }
 }
@@ -623,20 +928,26 @@ function openMenu() {
   show("menu");
   document.getElementById("diff-select").value = state.selectedDiff;
   document.getElementById("motif-select").value = state.selectedMotif;
+  document.getElementById("player-select").value = state.selectedPlayer;
   const seen = Object.keys(state.progress.seen).length;
-  document.getElementById("stat-line").textContent = `Seen: ${seen} / ${state.index.length} positions`;
+  document.getElementById("stat-line").textContent = "Seen: " + seen + " / " + state.index.length + " positions";
 }
 function closeMenu() {
   state.selectedDiff = document.getElementById("diff-select").value;
   state.selectedMotif = document.getElementById("motif-select").value;
+  state.selectedPlayer = document.getElementById("player-select").value;
   buildPool();
   hide("menu");
   nextPosition();
 }
 
 async function exportProgress() {
-  const data = JSON.stringify(state.progress, null, 2);
-  const blob = new Blob([data], { type: "application/json" });
+  const data = {
+    progress: state.progress,
+    history: (await dbGet("history", "all")) || [],
+    saved: await dbGetAll("saved"),
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -649,8 +960,14 @@ async function importProgress(file) {
   const text = await file.text();
   try {
     const p = JSON.parse(text);
-    state.progress = { ...state.progress, ...p };
-    await dbSet("progress", state.progress);
+    if (p.progress) {
+      state.progress = { ...state.progress, ...p.progress };
+      await dbSet("progress", "progress", state.progress);
+    }
+    if (Array.isArray(p.history)) await dbSet("history", "all", p.history);
+    if (Array.isArray(p.saved)) {
+      for (const s of p.saved) await dbSet("saved", s.key, s);
+    }
     updateHud();
     alert("Progress imported ✓");
   } catch (e) { alert("Invalid file"); }
@@ -669,6 +986,11 @@ function wire() {
   document.getElementById("import-file").addEventListener("change", (e) => {
     if (e.target.files[0]) importProgress(e.target.files[0]);
   });
+  document.getElementById("dashboard-btn").addEventListener("click", openDashboard);
+  document.getElementById("dash-back").addEventListener("click", closeDashboard);
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+  document.getElementById("save-btn").addEventListener("click", toggleSave);
+  document.getElementById("heatmap-btn").addEventListener("click", toggleHeatmap);
 }
 
 // ────────────────────────── Boot ──────────────────────────

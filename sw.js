@@ -1,9 +1,9 @@
-const CACHE = "brilliant-v2";
+const CACHE = "brilliant-v3";
 const CORE = [
   "./", "index.html", "style.css", "app.js", "manifest.json",
   "lib/chess.js.min.js",
   "icons/icon-192.png", "icons/icon-512.png",
-  "data/index.json"
+  "data/index.json", "data/players.json"
 ];
 
 self.addEventListener("install", (e) => {
@@ -23,7 +23,6 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  // never cache chunk json aggressively on first miss — cache-first is fine
   e.respondWith(
     caches.match(e.request).then((hit) => {
       if (hit) return hit;

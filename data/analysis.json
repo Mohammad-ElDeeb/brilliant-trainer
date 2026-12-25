@@ -1,0 +1,2514 @@
+{
+  "players": {
+    "DanielNaroditsky": {
+      "total_games": 17853,
+      "total_brilliants": 20836,
+      "top_openings": [
+        {
+          "opening": "Kings Indian Defense",
+          "count": 1719
+        },
+        {
+          "opening": "Queens Pawn Opening",
+          "count": 1646
+        },
+        {
+          "opening": "Caro Kann Defense",
+          "count": 1206
+        },
+        {
+          "opening": "Ruy Lopez Opening",
+          "count": 950
+        },
+        {
+          "opening": "Alapin Sicilian Defense",
+          "count": 835
+        },
+        {
+          "opening": "Sicilian Defense Open",
+          "count": 687
+        },
+        {
+          "opening": "Queens Gambit Declined",
+          "count": 527
+        },
+        {
+          "opening": "Four Knights Game",
+          "count": 514
+        },
+        {
+          "opening": "Modern Defense Standard",
+          "count": 504
+        },
+        {
+          "opening": "Nimzowitsch Larsen Attack",
+          "count": 478
+        },
+        {
+          "opening": "Sicilian Defense Canal",
+          "count": 356
+        },
+        {
+          "opening": "Kings Indian Attack",
+          "count": 345
+        },
+        {
+          "opening": "Reti Opening Kings",
+          "count": 335
+        },
+        {
+          "opening": "French Defense Advance",
+          "count": 266
+        },
+        {
+          "opening": "Sicilian Defense Nyezhmetdinov",
+          "count": 260
+        }
+      ],
+      "repeated_positions": [
+        {
+          "fen": "rnbqkb1r/pp2pppp/1n1p4/2p1P3/2B5/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 2 6",
+          "opponents": 76,
+          "sample": [
+            "0gZPanda",
+            "AFreshlyAwakenedCapybara",
+            "AlexKhripachenko",
+            "Annawel",
+            "Antipov_Mikhail_Al"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/8/3pP3/2N2Q2/PPPP1PPP/R1B1KBNR w KQkq - 0 4",
+          "opponents": 57,
+          "sample": [
+            "Ali_rastbod",
+            "Andreikka",
+            "Bigfish1995",
+            "Bryakin_Mikhail",
+            "ChessLab_Singapore"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppn2pp/2n1pp2/3pP3/3P4/3B1N2/PPPN1PPP/R1BQK2R w KQkq - 0 7",
+          "opponents": 14,
+          "sample": [
+            "ChessMood",
+            "ElliotAldersonTwitch",
+            "Firouzja2003",
+            "GelowKey95",
+            "Hikaru"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/1p1pppb1/p1nN4/4P1p1/3P4/5N2/PP3PPP/R2Q1RK1 w - - 0 15",
+          "opponents": 11,
+          "sample": [
+            "0gZPanda",
+            "Anton_Demchenko",
+            "Bigfish1995",
+            "GABUZYAN_CHESSMOOD",
+            "Hikaru"
+          ]
+        },
+        {
+          "fen": "r3k2r/1p1nbppp/pqn1p3/3p4/3P1B2/2N3P1/PPP2PBP/R2Q1RK1 w kq - 2 12",
+          "opponents": 10,
+          "sample": [
+            "Abund",
+            "CleverCrab",
+            "Colchonero64",
+            "Genghis_K",
+            "Mykola-Bortnyk"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/6p1/3p3n/3P1B2/2N1P3/PPP2PP1/R2QKBNR w KQ - 0 7",
+          "opponents": 10,
+          "sample": [
+            "0gZPanda",
+            "FGHSMN",
+            "GigaQuparadze",
+            "HuangRenJie",
+            "Lukianoo"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n5/4p3/3p4/2N2NP1/PPPP1P1P/R1BQKB1R w KQkq - 0 7",
+          "opponents": 10,
+          "sample": [
+            "AlexeiShirov",
+            "BKL18",
+            "BrandonJacobson",
+            "Duhless",
+            "GilbertElroy"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2n5/1NppP3/4nB2/4P3/PPP2PPP/R2QKBNR w KQkq - 1 7",
+          "opponents": 9,
+          "sample": [
+            "Bigfish1995",
+            "Blitzstream",
+            "BrandonJacobson",
+            "Diego_FloresQ",
+            "King_Oueen"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2B1P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 3 5",
+          "opponents": 9,
+          "sample": [
+            "GMharikrishna",
+            "Konavets",
+            "Sina-Movahed",
+            "SpeedofLight0",
+            "artin10862"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/4bppp/p2p4/1p2n3/3QP3/4N2P/PPB2PP1/R1B1R1K1 b - - 2 17",
+          "opponents": 8,
+          "sample": [
+            "Firouzja2003",
+            "GHANDEEVAM2003",
+            "alex_zapata",
+            "gmcorrales",
+            "spicycaterpillar"
+          ]
+        },
+        {
+          "fen": "r2qkb1r/pb1n1pp1/2p1p2p/1p1nP1N1/2pP4/2N3P1/PP3PBP/R1BQ1RK1 w kq - 0 11",
+          "opponents": 8,
+          "sample": [
+            "Fins0905",
+            "Firouzja2003",
+            "MatthewG-p4p",
+            "Noukii",
+            "SchmakAttack"
+          ]
+        },
+        {
+          "fen": "r5k1/pp3pbp/2pprnp1/q3n3/2P1P3/2N1B1PP/PP3P2/2RQRBK1 b - - 1 15",
+          "opponents": 8,
+          "sample": [
+            "GMVignirVatnar",
+            "HansOnTwitch",
+            "Hatsummei",
+            "daro94",
+            "defenceboy"
+          ]
+        },
+        {
+          "fen": "r1bqr1k1/ppp2pbp/2np2p1/7n/2P1P1P1/2N2P2/PPN1B2P/R1BQ1RK1 b - - 0 11",
+          "opponents": 7,
+          "sample": [
+            "BrandonJacobson",
+            "Firouzja2003",
+            "Hakobyan_A",
+            "OlimpusMaximus",
+            "dogsofwar"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp3ppp/2n5/1N1pP3/4nB2/8/PPP2PPP/R2QKBNR w KQkq - 1 8",
+          "opponents": 7,
+          "sample": [
+            "0gZPanda",
+            "BergenChessAcademy",
+            "Dr_Mortimer",
+            "GMBenjaminBok",
+            "Oleksandr_Bortnyk"
+          ]
+        },
+        {
+          "fen": "r3kb1r/pp2pppp/1nnq4/2p5/6b1/1BP2N2/PP1P1PPP/RNBQ1RK1 w kq - 2 9",
+          "opponents": 7,
+          "sample": [
+            "Aygehovit1992",
+            "LiamPutnam2008",
+            "Mykola-Bortnyk",
+            "Nurlanturbochess",
+            "mishanick"
+          ]
+        },
+        {
+          "fen": "r3k1nr/p1qb1ppp/3b4/3pp3/8/3B1N2/PPP1QPPP/R1B1K2R w KQkq - 0 12",
+          "opponents": 6,
+          "sample": [
+            "Firouzja2003",
+            "Jagadeesh_Siddharth",
+            "NikoTheodorou",
+            "Snowflake",
+            "The_Impost0r"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/1p1n1ppp/p1n1p3/2bpP3/5B2/2NB1N2/PPP2PPP/R2Q1RK1 w - - 1 11",
+          "opponents": 6,
+          "sample": [
+            "Abund",
+            "FaustinoOro",
+            "Flawless_Fighter",
+            "KawhiLockdown",
+            "Matheusmdr2005"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n5/3Pp3/4n3/8/PPP1PPPP/RNBQKBNR b KQkq - 1 5",
+          "opponents": 5,
+          "sample": [
+            "Parhamov",
+            "The_Machine04",
+            "Vuk2000",
+            "Yaacovn",
+            "xxysoul6"
+          ]
+        },
+        {
+          "fen": "r5k1/pp3pbp/2ppr1p1/q3n3/2P1NP2/4B1PP/PP6/R2QRBK1 b - - 0 16",
+          "opponents": 5,
+          "sample": [
+            "Hovik_Hayrapetyan",
+            "JNWDUBDGBE",
+            "JustWatch000",
+            "Zanyglobal",
+            "mishanick"
+          ]
+        },
+        {
+          "fen": "r1bqr1k1/ppp2p1p/2np2p1/4b2P/2P1P3/2N2P2/PPN1B2P/R1BQ1RK1 b - - 0 12",
+          "opponents": 5,
+          "sample": [
+            "Firouzja2003",
+            "Hakobyan_A",
+            "dogsofwar",
+            "jjosu",
+            "viditchess"
+          ]
+        }
+      ],
+      "from_heat": {
+        "13": 202,
+        "31": 328,
+        "8": 94,
+        "62": 97,
+        "21": 787,
+        "38": 609,
+        "15": 99,
+        "24": 165,
+        "3": 636,
+        "37": 528,
+        "28": 612,
+        "14": 176,
+        "34": 354,
+        "4": 585,
+        "52": 289,
+        "12": 279,
+        "45": 747,
+        "50": 191,
+        "5": 519,
+        "17": 178,
+        "11": 283,
+        "40": 72,
+        "30": 431,
+        "29": 704,
+        "49": 158,
+        "18": 696,
+        "61": 311,
+        "23": 184,
+        "1": 105,
+        "22": 334,
+        "2": 385,
+        "10": 202,
+        "32": 162,
+        "56": 155,
+        "55": 86,
+        "58": 469,
+        "39": 353,
+        "53": 219,
+        "41": 163,
+        "60": 462,
+        "27": 554,
+        "59": 437,
+        "20": 462,
+        "7": 216,
+        "35": 486,
+        "26": 451,
+        "43": 383,
+        "19": 598,
+        "51": 310,
+        "9": 155,
+        "44": 407,
+        "42": 456,
+        "16": 99,
+        "36": 912,
+        "25": 179,
+        "63": 95,
+        "57": 146,
+        "0": 139,
+        "48": 64,
+        "46": 212,
+        "47": 188,
+        "54": 198,
+        "6": 106,
+        "33": 174
+      },
+      "to_heat": {
+        "4": 187,
+        "37": 696,
+        "17": 178,
+        "14": 283,
+        "36": 908,
+        "55": 419,
+        "13": 419,
+        "38": 604,
+        "30": 419,
+        "28": 943,
+        "35": 1067,
+        "27": 808,
+        "20": 489,
+        "6": 100,
+        "21": 543,
+        "51": 249,
+        "26": 382,
+        "53": 732,
+        "12": 231,
+        "8": 84,
+        "19": 289,
+        "45": 752,
+        "9": 199,
+        "5": 110,
+        "39": 405,
+        "31": 247,
+        "2": 120,
+        "47": 637,
+        "44": 1011,
+        "18": 451,
+        "59": 163,
+        "16": 135,
+        "63": 96,
+        "23": 538,
+        "50": 163,
+        "25": 180,
+        "15": 208,
+        "43": 404,
+        "60": 182,
+        "54": 373,
+        "61": 167,
+        "46": 673,
+        "24": 99,
+        "22": 460,
+        "34": 295,
+        "32": 61,
+        "62": 111,
+        "7": 65,
+        "33": 226,
+        "3": 134,
+        "40": 112,
+        "58": 123,
+        "11": 179,
+        "52": 248,
+        "29": 468,
+        "10": 149,
+        "42": 334,
+        "57": 63,
+        "1": 43,
+        "48": 66,
+        "41": 147,
+        "49": 139,
+        "0": 45,
+        "56": 25
+      }
+    },
+    "FabianoCaruana": {
+      "total_games": 1127,
+      "total_brilliants": 1288,
+      "top_openings": [
+        {
+          "opening": "Kings Indian Defense",
+          "count": 60
+        },
+        {
+          "opening": "Queens Pawn Opening",
+          "count": 56
+        },
+        {
+          "opening": "Sicilian Defense Open",
+          "count": 55
+        },
+        {
+          "opening": "Caro Kann Defense",
+          "count": 53
+        },
+        {
+          "opening": "Queens Gambit Declined",
+          "count": 52
+        },
+        {
+          "opening": "Ruy Lopez Opening",
+          "count": 46
+        },
+        {
+          "opening": "Nimzo Indian Defense",
+          "count": 36
+        },
+        {
+          "opening": "Closed Sicilian Defense",
+          "count": 30
+        },
+        {
+          "opening": "Sicilian Defense Nyezhmetdinov",
+          "count": 27
+        },
+        {
+          "opening": "Kings Indian Attack",
+          "count": 25
+        },
+        {
+          "opening": "Sicilian Defense Kan",
+          "count": 25
+        },
+        {
+          "opening": "Nimzowitsch Larsen Attack",
+          "count": 23
+        },
+        {
+          "opening": "English Opening Symmetrical",
+          "count": 22
+        },
+        {
+          "opening": "Sicilian Defense Canal",
+          "count": 20
+        },
+        {
+          "opening": "Indian Game East",
+          "count": 19
+        }
+      ],
+      "repeated_positions": [
+        {
+          "fen": "2rq1rk1/5ppp/B1npb3/p2Np1b1/Pp2P3/2PQ4/1P3PPP/RN3RK1 b - - 2 17",
+          "opponents": 3,
+          "sample": [
+            "FGHSMN",
+            "GZQSH07",
+            "carokannlover213"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/pppp1ppp/8/2b1P3/2B5/5N2/PPP2nPP/RNBQK2R w KQkq - 0 6",
+          "opponents": 2,
+          "sample": [
+            "GMWSO",
+            "Orange_Ghost"
+          ]
+        },
+        {
+          "fen": "rnbq3r/pppp2pp/6k1/2bQP3/8/5N2/PPP2nPP/RNB1K2R w KQ - 2 8",
+          "opponents": 2,
+          "sample": [
+            "GMWSO",
+            "Orange_Ghost"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/1p1pnppp/p1n1p3/2pN4/4P3/3B1N2/PPPP1PPP/R1BQ1RK1 w kq - 4 8",
+          "opponents": 2,
+          "sample": [
+            "Shankland",
+            "Sicilian_Maestro789"
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/1p1p1p1p/p1n1p3/2pN2p1/4P3/3B1N2/PPPP1PPP/R1BQ1RK1 w kq - 0 8",
+          "opponents": 2,
+          "sample": [
+            "DanielNaroditsky",
+            "Nicolik"
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/1p1p1ppp/p1n1p3/2p5/4P3/2NB1N2/PPPP1PPP/R1BQ1RK1 w kq - 2 7",
+          "opponents": 2,
+          "sample": [
+            "Sicilian_Maestro789",
+            "Vibraniuman"
+          ]
+        }
+      ],
+      "from_heat": {
+        "36": 39,
+        "49": 15,
+        "37": 34,
+        "18": 46,
+        "29": 41,
+        "45": 31,
+        "22": 19,
+        "50": 14,
+        "58": 24,
+        "26": 24,
+        "7": 14,
+        "38": 37,
+        "43": 20,
+        "2": 28,
+        "61": 19,
+        "39": 23,
+        "6": 9,
+        "31": 19,
+        "5": 32,
+        "23": 15,
+        "20": 21,
+        "47": 12,
+        "25": 16,
+        "42": 33,
+        "27": 33,
+        "21": 41,
+        "52": 22,
+        "51": 22,
+        "30": 26,
+        "28": 37,
+        "34": 29,
+        "3": 33,
+        "41": 14,
+        "4": 24,
+        "57": 15,
+        "19": 33,
+        "17": 10,
+        "35": 31,
+        "11": 21,
+        "59": 28,
+        "63": 11,
+        "53": 15,
+        "13": 18,
+        "46": 19,
+        "44": 18,
+        "33": 16,
+        "16": 20,
+        "55": 12,
+        "10": 10,
+        "1": 10,
+        "0": 11,
+        "14": 6,
+        "56": 12,
+        "62": 7,
+        "60": 20,
+        "12": 16,
+        "32": 6,
+        "40": 9,
+        "9": 14,
+        "15": 2,
+        "54": 10,
+        "24": 15,
+        "48": 4,
+        "8": 3
+      },
+      "to_heat": {
+        "21": 37,
+        "52": 14,
+        "23": 30,
+        "35": 69,
+        "46": 41,
+        "59": 8,
+        "37": 48,
+        "51": 6,
+        "34": 18,
+        "18": 27,
+        "39": 29,
+        "29": 32,
+        "42": 35,
+        "57": 7,
+        "7": 4,
+        "47": 42,
+        "63": 10,
+        "19": 16,
+        "15": 9,
+        "33": 19,
+        "5": 17,
+        "14": 14,
+        "11": 9,
+        "38": 35,
+        "44": 42,
+        "36": 58,
+        "45": 41,
+        "49": 13,
+        "22": 25,
+        "27": 47,
+        "26": 15,
+        "28": 49,
+        "43": 39,
+        "9": 19,
+        "53": 34,
+        "17": 14,
+        "3": 8,
+        "8": 11,
+        "32": 5,
+        "30": 23,
+        "54": 28,
+        "2": 9,
+        "58": 4,
+        "41": 16,
+        "24": 6,
+        "4": 8,
+        "55": 17,
+        "13": 18,
+        "16": 14,
+        "60": 11,
+        "48": 6,
+        "20": 26,
+        "31": 24,
+        "10": 4,
+        "6": 6,
+        "12": 9,
+        "50": 20,
+        "61": 9,
+        "1": 4,
+        "0": 5,
+        "62": 5,
+        "25": 11,
+        "56": 4,
+        "40": 5
+      }
+    },
+    "Hikaru": {
+      "total_games": 9755,
+      "total_brilliants": 10969,
+      "top_openings": [
+        {
+          "opening": "Nimzowitsch Larsen Attack",
+          "count": 752
+        },
+        {
+          "opening": "Caro Kann Defense",
+          "count": 718
+        },
+        {
+          "opening": "Modern Defense Standard",
+          "count": 656
+        },
+        {
+          "opening": "Modern Defense with",
+          "count": 504
+        },
+        {
+          "opening": "Closed Sicilian Defense",
+          "count": 385
+        },
+        {
+          "opening": "Queens Pawn Opening",
+          "count": 367
+        },
+        {
+          "opening": "Kings Indian Defense",
+          "count": 341
+        },
+        {
+          "opening": "Bishops Opening Berlin",
+          "count": 309
+        },
+        {
+          "opening": "Ruy Lopez Opening",
+          "count": 303
+        },
+        {
+          "opening": "Queens Gambit Declined",
+          "count": 281
+        },
+        {
+          "opening": "Reti Opening Nimzowitsch",
+          "count": 252
+        },
+        {
+          "opening": "Indian Game Knights",
+          "count": 246
+        },
+        {
+          "opening": "Sicilian Defense Open",
+          "count": 196
+        },
+        {
+          "opening": "Reti Opening Kingside",
+          "count": 184
+        },
+        {
+          "opening": "Reti Opening Nimzo",
+          "count": 157
+        }
+      ],
+      "repeated_positions": [
+        {
+          "fen": "r2qkb1r/pp1n1ppp/2p1pn2/5N2/2B5/7P/PPPPQPP1/R1B1K2R w KQkq - 5 11",
+          "opponents": 11,
+          "sample": [
+            "BardArtem",
+            "Dolphin_2010",
+            "Firouzja2003",
+            "Flawless_Fighter",
+            "Hamidrezatahmasebii"
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pp3pbp/2n1p3/2pp1P2/2B5/2N2N2/PPPP2PP/R1BQ1RK1 w kq - 0 9",
+          "opponents": 6,
+          "sample": [
+            "Alex_Sahakyan2006",
+            "LiamPutnam2008",
+            "Play_Late_No_Sleep",
+            "ansprvt",
+            "chenxiaoyuer"
+          ]
+        },
+        {
+          "fen": "r1bqr1k1/pppn1pbp/5np1/4p3/2P5/1P2PN2/PB2BPPP/RN1Q1RK1 w - - 0 10",
+          "opponents": 6,
+          "sample": [
+            "AKERAS100",
+            "Andrei_Skvortsov",
+            "Drstrange2015",
+            "GOODCHESS64",
+            "Knightmare82"
+          ]
+        },
+        {
+          "fen": "2rq1rk1/pp2bpp1/2bppn1p/6B1/3NPP2/2NQ4/PPP3PP/2KR3R w - - 0 13",
+          "opponents": 4,
+          "sample": [
+            "Baag4Life",
+            "Jospem",
+            "LiamPutnam2008",
+            "spicycaterpillar"
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/1p2pppp/pqn2n2/1Bpp4/P7/1P2PN2/1BPP1PPP/RN1QK2R w KQkq - 0 7",
+          "opponents": 4,
+          "sample": [
+            "Blackmind96",
+            "CaptainCasanova",
+            "penguingm1",
+            "rednova1729"
+          ]
+        },
+        {
+          "fen": "1rbqk2r/2pp1ppp/p1n2n2/1pb1p3/P3P3/1B3N2/1PPP1PPP/RNBQ1RK1 w k - 1 8",
+          "opponents": 4,
+          "sample": [
+            "Bigfish1995",
+            "FabianoCaruana",
+            "vi_pranav",
+            "vugarrasulov"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/5n2/1Bb1p3/3nP3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 3 6",
+          "opponents": 4,
+          "sample": [
+            "Firouzja2003",
+            "GMBenjaminBok",
+            "Robert_Chessmood",
+            "champ2005"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pp2pppp/2p5/8/3pP3/2N2Q2/PPPP1PPP/R1B1KBNR w KQkq - 0 4",
+          "opponents": 4,
+          "sample": [
+            "Bryakin_Mikhail",
+            "Rsnr",
+            "nubair1198",
+            "sokidze"
+          ]
+        },
+        {
+          "fen": "N1bk1b1r/p2p3p/1pnn1qp1/3Qpp2/8/1B6/PPPP1PPP/R1B1K1NR w KQ - 0 11",
+          "opponents": 3,
+          "sample": [
+            "NikoTheodorou",
+            "YurasovMat-2012",
+            "Zurability"
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/pp2pppp/1qn2n2/2pp4/3P1B2/2P1PN2/PPQ2PPP/RN2KB1R b KQkq - 2 6",
+          "opponents": 3,
+          "sample": [
+            "Yaacovn",
+            "amintabatabaei",
+            "wonderfultime"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/pp1nppbp/6p1/4P2P/3p4/2N2N2/PPP3P1/R1BQKB1R w KQ - 0 10",
+          "opponents": 3,
+          "sample": [
+            "ArkadiyKhromaev777",
+            "BahadirOzen",
+            "Firouzja2003"
+          ]
+        },
+        {
+          "fen": "rn1qnrk1/ppp1ppbp/3p2p1/4P2b/3P1P2/2N2N2/PPP3P1/R1BQKB1R w KQ - 0 9",
+          "opponents": 3,
+          "sample": [
+            "Artooooo",
+            "Fightermann",
+            "GMHess"
+          ]
+        },
+        {
+          "fen": "r1r3k1/pp2bpp1/2bppn1p/q5B1/3NPP1P/2NQ4/PPP3P1/2KR3R w - - 0 14",
+          "opponents": 3,
+          "sample": [
+            "Beca95",
+            "Jospem",
+            "OneManArmy93"
+          ]
+        },
+        {
+          "fen": "r1q1k1nr/ppp1ppb1/2np2p1/8/3P3B/2N2NPb/PPP1PP1P/R2QR1KB b kq - 0 10",
+          "opponents": 2,
+          "sample": [
+            "Janosik",
+            "psv98"
+          ]
+        },
+        {
+          "fen": "r1q1k1nr/ppp1ppb1/3p2p1/8/3N3B/2N3Pb/PPP1PP1P/R2QR1KB b kq - 0 11",
+          "opponents": 2,
+          "sample": [
+            "Janosik",
+            "psv98"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp4p/2n3p1/4Pp1B/8/2pP2Q1/P1P3PP/R1B1K1NR w KQkq - 0 11",
+          "opponents": 2,
+          "sample": [
+            "Dr_Tyger",
+            "NikoTheodorou"
+          ]
+        },
+        {
+          "fen": "r4rk1/pp2bpp1/2bppn1p/q5B1/3NPP2/2NQ4/PPP3PP/2KR3R w - - 0 13",
+          "opponents": 2,
+          "sample": [
+            "GMKrikor",
+            "chessmaniac3298"
+          ]
+        },
+        {
+          "fen": "r1bqr1k1/pp1n1pbp/2p2np1/4p3/1PP5/4PN2/PB2BPPP/RN1Q1RK1 w - - 0 11",
+          "opponents": 2,
+          "sample": [
+            "Aryan_Tamadon",
+            "Firouzja2003"
+          ]
+        },
+        {
+          "fen": "r1q1k2r/ppp1pp2/3p1np1/3PP3/2P2P1p/2Q3P1/PP4KP/R1B2R2 b kq - 0 15",
+          "opponents": 2,
+          "sample": [
+            "Boryboy",
+            "Payron64"
+          ]
+        },
+        {
+          "fen": "r1b1kb1r/2qn1ppp/p1n1p3/1p1pP3/1P3P2/2P1BN2/PN4PP/R2QKB1R b KQkq - 1 13",
+          "opponents": 2,
+          "sample": [
+            "Hakobyan_A",
+            "LPSupi"
+          ]
+        }
+      ],
+      "from_heat": {
+        "22": 160,
+        "61": 188,
+        "38": 239,
+        "59": 241,
+        "42": 229,
+        "33": 113,
+        "25": 106,
+        "37": 292,
+        "47": 83,
+        "26": 286,
+        "5": 216,
+        "19": 259,
+        "45": 367,
+        "30": 195,
+        "35": 268,
+        "56": 102,
+        "21": 404,
+        "28": 294,
+        "13": 113,
+        "49": 107,
+        "43": 206,
+        "27": 301,
+        "8": 57,
+        "46": 102,
+        "54": 128,
+        "34": 200,
+        "58": 260,
+        "53": 129,
+        "10": 134,
+        "11": 197,
+        "44": 171,
+        "36": 385,
+        "17": 117,
+        "3": 287,
+        "55": 58,
+        "2": 227,
+        "50": 104,
+        "23": 92,
+        "4": 216,
+        "9": 132,
+        "51": 194,
+        "31": 170,
+        "15": 92,
+        "29": 336,
+        "12": 186,
+        "14": 80,
+        "18": 301,
+        "57": 84,
+        "20": 225,
+        "41": 126,
+        "39": 175,
+        "52": 141,
+        "63": 112,
+        "0": 108,
+        "16": 66,
+        "24": 100,
+        "60": 195,
+        "62": 60,
+        "32": 116,
+        "40": 62,
+        "1": 87,
+        "6": 55,
+        "48": 52,
+        "7": 81
+      },
+      "to_heat": {
+        "37": 342,
+        "60": 79,
+        "46": 289,
+        "45": 382,
+        "25": 118,
+        "27": 409,
+        "39": 197,
+        "17": 120,
+        "28": 444,
+        "54": 200,
+        "20": 225,
+        "36": 494,
+        "41": 88,
+        "11": 111,
+        "5": 71,
+        "19": 184,
+        "21": 321,
+        "44": 417,
+        "26": 227,
+        "30": 227,
+        "47": 320,
+        "9": 121,
+        "23": 222,
+        "13": 198,
+        "58": 65,
+        "7": 68,
+        "16": 87,
+        "35": 519,
+        "61": 97,
+        "56": 31,
+        "53": 358,
+        "34": 178,
+        "18": 294,
+        "15": 104,
+        "59": 71,
+        "51": 129,
+        "52": 113,
+        "33": 144,
+        "42": 204,
+        "22": 251,
+        "2": 58,
+        "31": 201,
+        "10": 85,
+        "62": 58,
+        "38": 266,
+        "8": 63,
+        "43": 225,
+        "29": 281,
+        "12": 108,
+        "1": 32,
+        "4": 74,
+        "6": 50,
+        "55": 201,
+        "14": 127,
+        "50": 87,
+        "40": 78,
+        "0": 21,
+        "49": 95,
+        "48": 43,
+        "3": 59,
+        "24": 77,
+        "63": 68,
+        "32": 59,
+        "57": 34
+      }
+    },
+    "Witty_Alien": {
+      "total_games": 13994,
+      "total_brilliants": 16702,
+      "top_openings": [
+        {
+          "opening": "Caro Kann Defense",
+          "count": 1812
+        },
+        {
+          "opening": "Kings Pawn Opening",
+          "count": 1192
+        },
+        {
+          "opening": "Sicilian Defense Open",
+          "count": 967
+        },
+        {
+          "opening": "Sicilian Defense Smith",
+          "count": 956
+        },
+        {
+          "opening": "Englund Gambit",
+          "count": 749
+        },
+        {
+          "opening": "Englund Gambit 2.dxe5",
+          "count": 663
+        },
+        {
+          "opening": "Modern Defense with",
+          "count": 576
+        },
+        {
+          "opening": "French Defense Tarrasch",
+          "count": 523
+        },
+        {
+          "opening": "Reti Opening",
+          "count": 454
+        },
+        {
+          "opening": "French Defense Rubinstein",
+          "count": 445
+        },
+        {
+          "opening": "Alapin Sicilian Defense",
+          "count": 434
+        },
+        {
+          "opening": "Scandinavian Defense Mieses",
+          "count": 430
+        },
+        {
+          "opening": "Nimzowitsch Larsen Attack",
+          "count": 374
+        },
+        {
+          "opening": "Kings Fianchetto Opening",
+          "count": 292
+        },
+        {
+          "opening": "Alekhines Defense Two",
+          "count": 264
+        }
+      ],
+      "repeated_positions": [
+        {
+          "fen": "r1bqr1k1/pp1n2p1/2p1p2p/3nP2Q/8/3B4/PPP2PPP/R1B1R1K1 w - - 3 14",
+          "opponents": 37,
+          "sample": [
+            "56queens",
+            "Agent765",
+            "Al-Mudahka",
+            "Barbus89",
+            "Bewilder_Titan"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp2pp1/8/3p4/3P3N/4P1P1/PPP1P2P/RNBQKB1R b KQkq - 0 7",
+          "opponents": 30,
+          "sample": [
+            "Alexey_Ustinov",
+            "Chessadherant",
+            "Chessminator100",
+            "Dream_Bigger",
+            "Elbebiber"
+          ]
+        },
+        {
+          "fen": "r2qk2r/pp1nbpp1/2p1pnp1/6N1/2BP4/8/PPP1QPPP/R1B1K2R w KQkq - 0 11",
+          "opponents": 22,
+          "sample": [
+            "Butterfly_guard",
+            "CrownCollector67",
+            "Danger-Mode",
+            "Dynamikus",
+            "Edi_988"
+          ]
+        },
+        {
+          "fen": "r2qk2r/pp1nbppb/2p1pn1p/8/2BP1N1P/6N1/PPP2PP1/R1BQR1K1 w kq - 4 12",
+          "opponents": 20,
+          "sample": [
+            "Capa98",
+            "Combineerder888",
+            "Kanthecarowin",
+            "Malikova777",
+            "MastaOfDisastaa"
+          ]
+        },
+        {
+          "fen": "r2qk2r/pp1nbpp1/2p1pnp1/6N1/2BP4/8/PPP1QPPP/R1B1K2R w KQkq - 2 11",
+          "opponents": 15,
+          "sample": [
+            "FrankPavlon",
+            "Hermione-Granger45",
+            "JZ018",
+            "LittyPawn",
+            "Lucky-horse"
+          ]
+        },
+        {
+          "fen": "r1bqrnk1/pp4p1/2p1p2B/3nP2Q/8/3B4/PPP2PPP/R3R1K1 w - - 1 15",
+          "opponents": 14,
+          "sample": [
+            "Al-Mudahka",
+            "Bewilder_Titan",
+            "Flawless_Fighter",
+            "GrandMilo0426",
+            "Lennis93"
+          ]
+        },
+        {
+          "fen": "rn2kb1r/pp3pp1/2p1pnp1/6N1/3q4/3B4/PPP2PPP/R1BQK2R w KQkq - 0 10",
+          "opponents": 14,
+          "sample": [
+            "Al-Mudahka",
+            "Albert-Castillo",
+            "IBorrowThyWallet",
+            "MiroslavTomic983",
+            "Nyx6"
+          ]
+        },
+        {
+          "fen": "rnb2b1r/pp2pkp1/5n1p/2pq4/8/5N2/PPP2PPP/R1BQKB1R w KQ - 0 9",
+          "opponents": 13,
+          "sample": [
+            "Beastfromberlin",
+            "ChesswithAkeem",
+            "DarkGiftedMagician",
+            "KaczorDonald5",
+            "RakanDasa"
+          ]
+        },
+        {
+          "fen": "r3k2r/pppq1ppp/2nb1n2/8/6b1/4PN1P/PPP1BPP1/RNBQ1RK1 b kq - 0 8",
+          "opponents": 13,
+          "sample": [
+            "AliNiknaddaf",
+            "BulletGrandpa",
+            "Himanshurchess",
+            "Houndmouse",
+            "Shadow_Op"
+          ]
+        },
+        {
+          "fen": "r3k2r/ppp2ppp/2nb1n2/7q/6b1/2N2N1P/PPPPBPP1/R1BQ1RK1 b kq - 0 9",
+          "opponents": 13,
+          "sample": [
+            "ChampArden",
+            "GarryKasparov1392",
+            "HarpiaJ",
+            "Kingem",
+            "Milana-Alex"
+          ]
+        },
+        {
+          "fen": "r1bq2kr/pp4p1/2nbpnNp/8/2Bp4/8/PPP2PPP/R1BQR1K1 w - - 2 13",
+          "opponents": 11,
+          "sample": [
+            "Entropy_Vibe",
+            "FoxOnTheRun97",
+            "Frogo_1980",
+            "GameOverAI",
+            "Hitmantotez"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/P1N2N2/1PPP1PPP/R1BQKB1R w KQkq - 5 5",
+          "opponents": 11,
+          "sample": [
+            "Ajiteru",
+            "AnkitGajwa",
+            "Armenia00333",
+            "God_speedmove",
+            "HaykMes"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp1n2p1/2p1p2p/3nP2Q/8/3B4/PPP2PPP/R1B1R1K1 w - - 3 14",
+          "opponents": 10,
+          "sample": [
+            "Alex_MV",
+            "Galice",
+            "JAIGANESH1818",
+            "Jovan_07",
+            "MaximRechits"
+          ]
+        },
+        {
+          "fen": "r1bqkbnr/pp1nppp1/2p4p/6N1/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 0 6",
+          "opponents": 10,
+          "sample": [
+            "AzeDestroyer2009",
+            "DrKnightmare20",
+            "JCM_Maxwell",
+            "JacobAskin",
+            "KevinZ2"
+          ]
+        },
+        {
+          "fen": "r3k2r/pppq1ppp/2nb1n2/8/6b1/3BPN1P/PPP2PP1/RNBQ1RK1 b kq - 0 8",
+          "opponents": 10,
+          "sample": [
+            "Ghulyan777",
+            "Giannos_barbagiannos",
+            "StrongestRookie1",
+            "boopbark",
+            "foll_yhh"
+          ]
+        },
+        {
+          "fen": "r3k2r/pp2bNp1/1np1Qnp1/8/2Bq4/8/PPP2PPP/R1B1K2R w KQkq - 1 13",
+          "opponents": 9,
+          "sample": [
+            "BenKenobi1",
+            "Butterfly_guard",
+            "LeagueAddictSinceBirth",
+            "Nyx6",
+            "ODreamchess"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/3p1ppp/p1n1p1n1/1p6/2B1P3/2N1BN2/PP3PPP/R2QR1K1 w kq - 0 10",
+          "opponents": 9,
+          "sample": [
+            "CanidateMaster",
+            "MaxLeto",
+            "TheShogun777",
+            "Timur_Nurzhanov",
+            "Yyaroslavchess2010"
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 4 6",
+          "opponents": 8,
+          "sample": [
+            "CerealKiller60",
+            "DexterMorgan",
+            "Hyoukami",
+            "Jacek_Gesicki",
+            "Tom6767676767"
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 2 6",
+          "opponents": 8,
+          "sample": [
+            "Avanger3211",
+            "Kpwcz",
+            "LivingStockFish",
+            "Marsa29",
+            "MbappeSpeed7-inactive"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp2b1p1/2p1p2p/3nP2Q/8/3B4/PPP2PPP/R1B1R1K1 w - - 3 14",
+          "opponents": 8,
+          "sample": [
+            "Jake2k9",
+            "LionTheLeon_06",
+            "Niji183",
+            "ReallyChessPlayer",
+            "myusernameis-taken"
+          ]
+        }
+      ],
+      "from_heat": {
+        "28": 361,
+        "43": 371,
+        "7": 297,
+        "45": 474,
+        "2": 635,
+        "11": 173,
+        "38": 981,
+        "19": 553,
+        "51": 165,
+        "39": 387,
+        "33": 84,
+        "4": 588,
+        "37": 293,
+        "32": 112,
+        "21": 585,
+        "59": 398,
+        "52": 141,
+        "53": 119,
+        "36": 516,
+        "42": 324,
+        "31": 340,
+        "30": 579,
+        "44": 274,
+        "56": 145,
+        "58": 343,
+        "47": 239,
+        "41": 89,
+        "20": 253,
+        "3": 507,
+        "18": 522,
+        "0": 142,
+        "62": 173,
+        "29": 334,
+        "13": 91,
+        "17": 174,
+        "27": 305,
+        "22": 228,
+        "60": 359,
+        "26": 522,
+        "6": 162,
+        "24": 73,
+        "1": 110,
+        "63": 330,
+        "48": 56,
+        "35": 260,
+        "5": 337,
+        "57": 121,
+        "23": 194,
+        "25": 161,
+        "54": 111,
+        "34": 223,
+        "12": 140,
+        "40": 58,
+        "15": 153,
+        "10": 102,
+        "8": 63,
+        "46": 162,
+        "14": 62,
+        "9": 74,
+        "61": 231,
+        "50": 87,
+        "55": 108,
+        "49": 83,
+        "16": 65
+      },
+      "to_heat": {
+        "46": 695,
+        "44": 839,
+        "39": 408,
+        "59": 117,
+        "47": 836,
+        "27": 505,
+        "21": 357,
+        "55": 570,
+        "38": 506,
+        "37": 330,
+        "36": 566,
+        "35": 675,
+        "20": 355,
+        "28": 481,
+        "22": 496,
+        "40": 94,
+        "45": 484,
+        "61": 131,
+        "9": 135,
+        "15": 304,
+        "25": 180,
+        "8": 68,
+        "16": 172,
+        "30": 371,
+        "19": 202,
+        "54": 360,
+        "18": 281,
+        "2": 99,
+        "32": 73,
+        "6": 111,
+        "4": 123,
+        "14": 235,
+        "23": 580,
+        "34": 145,
+        "33": 155,
+        "62": 100,
+        "10": 113,
+        "42": 260,
+        "52": 180,
+        "51": 168,
+        "53": 921,
+        "7": 138,
+        "41": 94,
+        "48": 50,
+        "58": 96,
+        "17": 161,
+        "26": 161,
+        "31": 375,
+        "13": 315,
+        "60": 128,
+        "11": 127,
+        "43": 213,
+        "63": 143,
+        "3": 77,
+        "5": 79,
+        "29": 257,
+        "57": 46,
+        "0": 36,
+        "1": 44,
+        "24": 74,
+        "49": 88,
+        "12": 120,
+        "50": 69,
+        "56": 30
+      }
+    },
+    "abobkr02": {
+      "total_games": 10338,
+      "total_brilliants": 11589,
+      "top_openings": [
+        {
+          "opening": "Caro Kann Defense",
+          "count": 1146
+        },
+        {
+          "opening": "Queens Pawn Opening",
+          "count": 804
+        },
+        {
+          "opening": "Sicilian Defense Open",
+          "count": 733
+        },
+        {
+          "opening": "Nimzowitsch Defense Kennedy",
+          "count": 576
+        },
+        {
+          "opening": "Scotch Game Scotch",
+          "count": 457
+        },
+        {
+          "opening": "Scandinavian Defense",
+          "count": 450
+        },
+        {
+          "opening": "French Defense Knight",
+          "count": 443
+        },
+        {
+          "opening": "Giuoco Piano Game",
+          "count": 362
+        },
+        {
+          "opening": "Kings Pawn Opening",
+          "count": 295
+        },
+        {
+          "opening": "Kings Gambit Declined",
+          "count": 292
+        },
+        {
+          "opening": "Indian Game Black",
+          "count": 286
+        },
+        {
+          "opening": "Scotch Game Dubois",
+          "count": 267
+        },
+        {
+          "opening": "Ruy Lopez Opening",
+          "count": 256
+        },
+        {
+          "opening": "Four Knights Game",
+          "count": 233
+        },
+        {
+          "opening": "Englund Gambit 2.dxe5",
+          "count": 226
+        }
+      ],
+      "repeated_positions": [
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "opponents": 282,
+          "sample": [
+            "1d4_1-0",
+            "4chs33",
+            "Albertstein",
+            "AlexConceicao",
+            "AlexFolkung690"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pp3ppp/2pb1p2/8/3P2bP/3B1N2/PPP2PP1/R1BQK2R w KQ - 1 9",
+          "opponents": 186,
+          "sample": [
+            "96fernando",
+            "Abo_sala7",
+            "Aditya_Ayub",
+            "Akiba182",
+            "AlainBruxelles"
+          ]
+        },
+        {
+          "fen": "r1b1kbnr/pppp1ppp/6n1/3PpP2/4P2q/8/PPPK2PP/RNBQ1BNR b kq - 2 6",
+          "opponents": 134,
+          "sample": [
+            "58KimLEE",
+            "AfrimMannheim",
+            "AlejandroMagno30",
+            "Alikhan-2009",
+            "AntunesPeroza"
+          ]
+        },
+        {
+          "fen": "rn1qr1k1/pp3ppp/2pb1p2/8/3P2bP/3BBN2/PPP2PP1/R2QK2R w KQ - 3 10",
+          "opponents": 130,
+          "sample": [
+            "29attributes",
+            "64pawnstar",
+            "AGGRESSIVEBICYCLE3",
+            "Abee_Aleeva",
+            "AleFontoura1992"
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1P3/4P3/5N2/PPPP2PP/RNBQKB1R b KQkq - 0 4",
+          "opponents": 109,
+          "sample": [
+            "28juni",
+            "4upakabra",
+            "Abidesku",
+            "Adeshhhh",
+            "AfrimMannheim"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1ppp1/5n1p/6N1/8/3B4/PPP2PPP/RNBQK2R w KQkq - 0 6",
+          "opponents": 108,
+          "sample": [
+            "AA200169",
+            "AndrewSukhow",
+            "Bad_Move_Bears",
+            "BahPah",
+            "Balright69696"
+          ]
+        },
+        {
+          "fen": "r1b2bnr/ppppkBpp/8/4N1q1/3nP3/8/PPPP1PPP/RNBQK2R w KQ - 1 6",
+          "opponents": 37,
+          "sample": [
+            "Alex_Park",
+            "Didek_Boy",
+            "Fox_45",
+            "GamalEmara57",
+            "IcyRadiation"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n5/2b1P3/2B3n1/2p2N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+          "opponents": 33,
+          "sample": [
+            "1GNACI02003",
+            "4Screws2Loose",
+            "Ajithkumar97",
+            "ChineseEconomy",
+            "Gabriel-FRANCE"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/2B1PPn1/2NP1N2/PPP3PP/R1BQKR2 b Qkq - 2 7",
+          "opponents": 31,
+          "sample": [
+            "BurningIcarus",
+            "CheeryBlizzard",
+            "DeepBlue444",
+            "Dimitar_Todorov",
+            "Elcondorpasa7"
+          ]
+        },
+        {
+          "fen": "r1bqk1nr/pppp1pp1/2n4p/2b5/2B1P3/2p2N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+          "opponents": 31,
+          "sample": [
+            "45Caliberking",
+            "ChessChimp68",
+            "Duduevgen",
+            "EngDiegoSantos",
+            "Evgeniy_Yarkov"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp2ppp/3p2n1/2bPp3/2P1P1n1/2N3P1/PP2NPBP/R1BQ1RK1 b kq - 3 9",
+          "opponents": 29,
+          "sample": [
+            "Benzoesav",
+            "CaptainCloud93",
+            "Chessrocs",
+            "ErenJeagerr01",
+            "FILAT0V_N"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/p4ppp/2pn4/3pp3/8/BBP5/P1P2PPP/R2Q1RK1 w kq - 2 12",
+          "opponents": 29,
+          "sample": [
+            "ActualGhost",
+            "CaptNCarter",
+            "CursedKiller07",
+            "DiegoPretto",
+            "InBrTgAaaL"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/5n2/4p3/2BnP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "opponents": 28,
+          "sample": [
+            "Alon06",
+            "BrianWall",
+            "CARangel",
+            "EvertonTogni",
+            "Fooky"
+          ]
+        },
+        {
+          "fen": "r2qr1k1/p2b1ppp/2p1pb2/2B5/8/1R1B1Q2/P1P2PPP/5RK1 w - - 8 16",
+          "opponents": 27,
+          "sample": [
+            "Adidasavage123",
+            "Asztrik",
+            "AvatarRoku7",
+            "Bulgogi-Burger-Set",
+            "Chess_Immortality"
+          ]
+        },
+        {
+          "fen": "rn1qkbnr/p1pppppp/1p6/8/2B1b3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "opponents": 25,
+          "sample": [
+            "3Miroslav3",
+            "7Miroslav7",
+            "Clinton700",
+            "Kafmanaft",
+            "MazeRunner2018"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/ppp3pp/3p4/4p3/2BPp3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "opponents": 21,
+          "sample": [
+            "AleksievTopalov",
+            "HurohutteChakma",
+            "Jubilant_Jay",
+            "KlausStr",
+            "MeisterMatze"
+          ]
+        },
+        {
+          "fen": "rn1q3r/pp3pp1/2pb2k1/6P1/3P2Q1/8/PPP2PP1/R1B1K2R w KQ - 1 13",
+          "opponents": 21,
+          "sample": [
+            "96fernando",
+            "Capizao",
+            "ChackieChan",
+            "Dorkirk",
+            "Extrachessact"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/5np1/6N1/8/3B4/PPP2PPP/RNBQK2R w KQkq - 0 6",
+          "opponents": 20,
+          "sample": [
+            "IBRAHEEM990",
+            "Jegejagermeister",
+            "Klaudziunia",
+            "Niller09",
+            "Survivor150609-inactive"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1p2/5n1p/4p3/2BnPp1B/8/PPP3PP/RN1Q1RK1 w kq - 0 10",
+          "opponents": 20,
+          "sample": [
+            "Blokhin2",
+            "CaNeGeLiDo12",
+            "Caparosada",
+            "CentralBreak1",
+            "Conrad_Cash"
+          ]
+        },
+        {
+          "fen": "rnbqk1nr/pppp1ppp/8/2b5/2BpP3/8/PPP2PPP/RNBQK1NR w KQkq - 0 4",
+          "opponents": 18,
+          "sample": [
+            "Arotom",
+            "Emil_Efendi",
+            "Mbneu",
+            "PhonknChess",
+            "UlfAnders"
+          ]
+        }
+      ],
+      "from_heat": {
+        "5": 285,
+        "39": 240,
+        "36": 220,
+        "3": 331,
+        "26": 800,
+        "46": 232,
+        "58": 271,
+        "61": 190,
+        "12": 105,
+        "30": 389,
+        "50": 39,
+        "13": 84,
+        "16": 41,
+        "53": 75,
+        "62": 236,
+        "21": 374,
+        "9": 53,
+        "14": 49,
+        "45": 386,
+        "18": 312,
+        "44": 148,
+        "23": 123,
+        "20": 220,
+        "47": 91,
+        "49": 54,
+        "41": 59,
+        "29": 278,
+        "60": 169,
+        "42": 337,
+        "59": 257,
+        "63": 142,
+        "19": 909,
+        "56": 89,
+        "48": 35,
+        "38": 530,
+        "52": 94,
+        "34": 188,
+        "28": 289,
+        "4": 365,
+        "55": 78,
+        "17": 112,
+        "33": 60,
+        "7": 215,
+        "11": 116,
+        "37": 221,
+        "27": 193,
+        "15": 58,
+        "25": 51,
+        "31": 229,
+        "6": 63,
+        "35": 163,
+        "22": 120,
+        "2": 138,
+        "43": 159,
+        "51": 152,
+        "57": 48,
+        "54": 57,
+        "10": 40,
+        "0": 72,
+        "24": 34,
+        "32": 29,
+        "1": 44,
+        "40": 29,
+        "8": 19
+      },
+      "to_heat": {
+        "45": 500,
+        "29": 292,
+        "35": 479,
+        "43": 197,
+        "44": 309,
+        "30": 341,
+        "23": 468,
+        "5": 51,
+        "60": 68,
+        "20": 182,
+        "51": 144,
+        "28": 366,
+        "9": 56,
+        "61": 82,
+        "14": 162,
+        "38": 339,
+        "49": 55,
+        "47": 337,
+        "31": 327,
+        "32": 25,
+        "21": 286,
+        "13": 307,
+        "34": 97,
+        "36": 509,
+        "53": 1127,
+        "25": 108,
+        "56": 15,
+        "19": 111,
+        "55": 800,
+        "27": 285,
+        "54": 162,
+        "3": 62,
+        "10": 30,
+        "26": 122,
+        "22": 259,
+        "39": 234,
+        "7": 73,
+        "12": 76,
+        "37": 220,
+        "52": 108,
+        "15": 255,
+        "33": 144,
+        "46": 343,
+        "16": 36,
+        "59": 75,
+        "2": 27,
+        "6": 137,
+        "4": 67,
+        "0": 24,
+        "62": 57,
+        "11": 69,
+        "18": 97,
+        "63": 56,
+        "24": 30,
+        "42": 99,
+        "57": 26,
+        "1": 21,
+        "58": 31,
+        "41": 57,
+        "40": 41,
+        "50": 41,
+        "8": 12,
+        "17": 52,
+        "48": 21
+      }
+    },
+    "sombrini": {
+      "total_games": 2530,
+      "total_brilliants": 2827,
+      "top_openings": [
+        {
+          "opening": "Sicilian Defense Open",
+          "count": 313
+        },
+        {
+          "opening": "Caro Kann Defense",
+          "count": 269
+        },
+        {
+          "opening": "Queens Gambit Declined",
+          "count": 149
+        },
+        {
+          "opening": "Ruy Lopez Opening",
+          "count": 119
+        },
+        {
+          "opening": "Kings Indian Defense",
+          "count": 100
+        },
+        {
+          "opening": "Queens Pawn Opening",
+          "count": 93
+        },
+        {
+          "opening": "Queens Indian Defense",
+          "count": 71
+        },
+        {
+          "opening": "Scandinavian Defense Modern",
+          "count": 61
+        },
+        {
+          "opening": "Slav Defense Modern",
+          "count": 61
+        },
+        {
+          "opening": "Nimzo Indian Defense",
+          "count": 61
+        },
+        {
+          "opening": "English Opening Symmetrical",
+          "count": 54
+        },
+        {
+          "opening": "French Defense Advance",
+          "count": 48
+        },
+        {
+          "opening": "English Opening Anglo",
+          "count": 47
+        },
+        {
+          "opening": "English Opening Four",
+          "count": 44
+        },
+        {
+          "opening": "Alapin Sicilian Defense",
+          "count": 42
+        }
+      ],
+      "repeated_positions": [
+        {
+          "fen": "rn1qkb1r/pp2pppp/2p2n2/1B1P4/3P2b1/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+          "opponents": 7,
+          "sample": [
+            "2weak2win",
+            "Kalo_paidi",
+            "Ski-Ba-Bop-Ba-Dop-Bop",
+            "ToTactic",
+            "dpopadic"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2N2/PPPPBPPP/R1BQK2R w KQkq - 6 5",
+          "opponents": 6,
+          "sample": [
+            "Negotinac",
+            "ShuraRus",
+            "WitchboyOG",
+            "christiaancordova",
+            "dmartres"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/P1N2N2/1PPP1PPP/R1BQKB1R w KQkq - 1 5",
+          "opponents": 3,
+          "sample": [
+            "Shramovv",
+            "albafantasmal",
+            "pompamiyedimm"
+          ]
+        },
+        {
+          "fen": "r1bqnrk1/pp1pppbp/6p1/n3P3/3N4/1BN1B3/PPP2PPP/R2QK2R w KQ - 1 10",
+          "opponents": 3,
+          "sample": [
+            "DrGruenfeld",
+            "Teidi96",
+            "matmax972"
+          ]
+        },
+        {
+          "fen": "r2qk1nr/3p1ppp/p1b1p3/2b5/Pp2P3/2NB4/1PP2PPP/R1BQR1K1 w kq - 0 11",
+          "opponents": 3,
+          "sample": [
+            "Matensien",
+            "Melendisoy",
+            "vev31"
+          ]
+        },
+        {
+          "fen": "r1b1k2r/ppp2ppp/2nP1q2/2b5/2P2Bn1/4PN2/PP1N1PPP/R2QKB1R b KQkq - 2 8",
+          "opponents": 2,
+          "sample": [
+            "IdahoChessCoach",
+            "Kratos031"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/p2p1ppp/1p2pn2/2n3B1/2P1P3/P1Q2P2/1P4PP/R3KBNR b KQ - 0 10",
+          "opponents": 2,
+          "sample": [
+            "Palafer131313",
+            "infinite-student"
+          ]
+        },
+        {
+          "fen": "r3kbnr/1bqn1ppp/p2pp3/6B1/Pp1NP3/2NB4/1PP2PPP/R2QR1K1 w kq - 0 11",
+          "opponents": 2,
+          "sample": [
+            "aalanouri_chess",
+            "izady008"
+          ]
+        },
+        {
+          "fen": "rnb1k2r/pp1p1ppp/4pn2/q1p3B1/1bPP4/2N1P3/PPQ2PPP/R3KBNR b KQkq - 2 6",
+          "opponents": 2,
+          "sample": [
+            "ContrerasChess",
+            "purpleberry22"
+          ]
+        },
+        {
+          "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bPp4/4P3/PP1B1PPP/RN1QKBNR b KQkq - 2 5",
+          "opponents": 2,
+          "sample": [
+            "leo271207",
+            "tapiro61"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/2p2p2/p3pn1p/1p2P1p1/2pP3B/2N2N2/PP3PPP/R2QKB1R w KQkq - 0 9",
+          "opponents": 2,
+          "sample": [
+            "Jermov",
+            "TAREK5000"
+          ]
+        },
+        {
+          "fen": "r2q3r/p3kpQp/4bb2/1B1p4/5p2/8/PPP2PPP/2KRR3 w - - 3 17",
+          "opponents": 2,
+          "sample": [
+            "iggy814",
+            "staz_staz"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NPPP1/2N1B3/PPP1B2P/R2QK2R b KQ - 0 9",
+          "opponents": 2,
+          "sample": [
+            "CairoChessPlayer",
+            "Nguoihatrong"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2B1P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 3 5",
+          "opponents": 2,
+          "sample": [
+            "nerdnation_69",
+            "shobkichu"
+          ]
+        },
+        {
+          "fen": "rnb1k2r/pp1pppbp/2q2np1/3N4/1B2P3/8/PPP2PPP/R2QKBNR w KQkq - 4 8",
+          "opponents": 2,
+          "sample": [
+            "AtanasovAco",
+            "VesnaTesting64"
+          ]
+        },
+        {
+          "fen": "rnb1k2r/pp1ppp1p/6p1/8/Bn2P3/8/PbP2PPP/R2QK1NR w KQkq - 0 11",
+          "opponents": 2,
+          "sample": [
+            "AtanasovAco",
+            "VesnaTesting64"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/1b2bppp/p2ppn2/1p4B1/3NP3/1BN2Q2/PPP2PPP/R3K2R w KQkq - 4 10",
+          "opponents": 2,
+          "sample": [
+            "skillontboy",
+            "wild_cat99"
+          ]
+        },
+        {
+          "fen": "r1b1k2r/ppp3pp/2p5/2b1q3/8/8/PPPP1PPP/R1BQR1K1 b kq - 1 10",
+          "opponents": 2,
+          "sample": [
+            "NEO7-3",
+            "Takao2020"
+          ]
+        },
+        {
+          "fen": "2kr1b1r/pb3p2/4pP2/2pP2B1/2n5/2p3P1/P4PBP/1R3RK1 w - - 0 21",
+          "opponents": 2,
+          "sample": [
+            "FloMaster111",
+            "RZ0"
+          ]
+        }
+      ],
+      "from_heat": {
+        "49": 31,
+        "60": 48,
+        "25": 23,
+        "42": 62,
+        "58": 64,
+        "35": 83,
+        "34": 60,
+        "45": 83,
+        "9": 20,
+        "28": 71,
+        "46": 33,
+        "30": 48,
+        "20": 53,
+        "11": 52,
+        "31": 30,
+        "21": 94,
+        "18": 114,
+        "24": 18,
+        "39": 56,
+        "63": 26,
+        "22": 38,
+        "55": 21,
+        "59": 80,
+        "2": 59,
+        "4": 79,
+        "26": 73,
+        "27": 84,
+        "3": 84,
+        "38": 66,
+        "36": 92,
+        "44": 36,
+        "1": 31,
+        "10": 45,
+        "7": 35,
+        "52": 43,
+        "23": 23,
+        "19": 80,
+        "16": 18,
+        "12": 46,
+        "37": 54,
+        "0": 20,
+        "32": 14,
+        "33": 28,
+        "54": 21,
+        "5": 58,
+        "61": 58,
+        "41": 24,
+        "29": 62,
+        "57": 25,
+        "56": 31,
+        "53": 22,
+        "40": 14,
+        "50": 23,
+        "6": 26,
+        "51": 33,
+        "62": 15,
+        "47": 25,
+        "43": 63,
+        "8": 11,
+        "17": 38,
+        "48": 10,
+        "15": 12,
+        "13": 19,
+        "14": 19
+      },
+      "to_heat": {
+        "40": 10,
+        "36": 134,
+        "18": 78,
+        "27": 117,
+        "44": 126,
+        "42": 57,
+        "28": 135,
+        "13": 45,
+        "11": 20,
+        "45": 89,
+        "62": 17,
+        "38": 70,
+        "41": 30,
+        "46": 121,
+        "14": 42,
+        "35": 149,
+        "9": 33,
+        "30": 42,
+        "23": 36,
+        "25": 31,
+        "34": 51,
+        "53": 108,
+        "19": 55,
+        "60": 23,
+        "37": 79,
+        "33": 38,
+        "59": 19,
+        "43": 65,
+        "47": 60,
+        "6": 19,
+        "39": 73,
+        "7": 9,
+        "26": 31,
+        "10": 28,
+        "32": 9,
+        "61": 23,
+        "22": 53,
+        "21": 66,
+        "29": 50,
+        "51": 23,
+        "58": 25,
+        "20": 55,
+        "54": 58,
+        "1": 12,
+        "8": 9,
+        "55": 59,
+        "49": 29,
+        "50": 14,
+        "31": 37,
+        "57": 11,
+        "52": 34,
+        "63": 21,
+        "3": 14,
+        "12": 26,
+        "15": 25,
+        "17": 29,
+        "5": 16,
+        "16": 21,
+        "4": 12,
+        "24": 19,
+        "0": 9,
+        "2": 12,
+        "48": 8,
+        "56": 8
+      }
+    }
+  },
+  "global": {
+    "top_openings": [
+      {
+        "opening": "Caro Kann Defense",
+        "count": 5204
+      },
+      {
+        "opening": "Queens Pawn Opening",
+        "count": 3114
+      },
+      {
+        "opening": "Sicilian Defense Open",
+        "count": 2951
+      },
+      {
+        "opening": "Kings Indian Defense",
+        "count": 2278
+      },
+      {
+        "opening": "Nimzowitsch Larsen Attack",
+        "count": 1752
+      },
+      {
+        "opening": "Kings Pawn Opening",
+        "count": 1732
+      },
+      {
+        "opening": "Ruy Lopez Opening",
+        "count": 1675
+      },
+      {
+        "opening": "Alapin Sicilian Defense",
+        "count": 1453
+      },
+      {
+        "opening": "Modern Defense Standard",
+        "count": 1430
+      },
+      {
+        "opening": "Modern Defense with",
+        "count": 1310
+      },
+      {
+        "opening": "Queens Gambit Declined",
+        "count": 1127
+      },
+      {
+        "opening": "Sicilian Defense Smith",
+        "count": 1033
+      },
+      {
+        "opening": "Four Knights Game",
+        "count": 956
+      },
+      {
+        "opening": "Englund Gambit 2.dxe5",
+        "count": 926
+      },
+      {
+        "opening": "French Defense Tarrasch",
+        "count": 862
+      },
+      {
+        "opening": "Closed Sicilian Defense",
+        "count": 843
+      },
+      {
+        "opening": "Scandinavian Defense Mieses",
+        "count": 834
+      },
+      {
+        "opening": "Englund Gambit",
+        "count": 808
+      },
+      {
+        "opening": "French Defense Rubinstein",
+        "count": 775
+      },
+      {
+        "opening": "Giuoco Piano Game",
+        "count": 709
+      },
+      {
+        "opening": "Nimzowitsch Defense Kennedy",
+        "count": 677
+      },
+      {
+        "opening": "Reti Opening",
+        "count": 676
+      },
+      {
+        "opening": "Kings Indian Attack",
+        "count": 618
+      },
+      {
+        "opening": "Kings Fianchetto Opening",
+        "count": 567
+      },
+      {
+        "opening": "Bishops Opening Berlin",
+        "count": 558
+      },
+      {
+        "opening": "French Defense Knight",
+        "count": 554
+      },
+      {
+        "opening": "Indian Game Knights",
+        "count": 548
+      },
+      {
+        "opening": "Scotch Game Scotch",
+        "count": 513
+      },
+      {
+        "opening": "Sicilian Defense Canal",
+        "count": 477
+      },
+      {
+        "opening": "Scandinavian Defense",
+        "count": 472
+      }
+    ],
+    "from_heat": {
+      "13": 527,
+      "31": 1116,
+      "8": 247,
+      "62": 588,
+      "21": 2285,
+      "38": 2462,
+      "15": 416,
+      "24": 405,
+      "3": 1878,
+      "37": 1422,
+      "28": 1664,
+      "14": 392,
+      "34": 1054,
+      "4": 1857,
+      "52": 730,
+      "12": 772,
+      "45": 2088,
+      "50": 458,
+      "5": 1447,
+      "17": 629,
+      "11": 842,
+      "40": 244,
+      "30": 1668,
+      "29": 1755,
+      "49": 448,
+      "18": 1991,
+      "61": 997,
+      "23": 631,
+      "1": 387,
+      "22": 899,
+      "2": 1472,
+      "10": 533,
+      "32": 439,
+      "56": 534,
+      "55": 363,
+      "58": 1431,
+      "39": 1234,
+      "53": 579,
+      "41": 475,
+      "60": 1253,
+      "27": 1470,
+      "59": 1441,
+      "20": 1234,
+      "7": 858,
+      "35": 1291,
+      "26": 2156,
+      "43": 1202,
+      "19": 2432,
+      "51": 876,
+      "9": 448,
+      "44": 1054,
+      "42": 1441,
+      "16": 309,
+      "36": 2164,
+      "25": 536,
+      "63": 716,
+      "57": 439,
+      "0": 492,
+      "48": 221,
+      "46": 760,
+      "47": 638,
+      "54": 525,
+      "6": 421,
+      "33": 475
+    },
+    "to_heat": {
+      "4": 471,
+      "37": 1715,
+      "17": 554,
+      "14": 863,
+      "36": 2669,
+      "55": 2066,
+      "13": 1302,
+      "38": 1820,
+      "30": 1423,
+      "28": 2418,
+      "35": 2958,
+      "27": 2171,
+      "20": 1332,
+      "6": 423,
+      "21": 1610,
+      "51": 719,
+      "26": 938,
+      "53": 3280,
+      "12": 570,
+      "8": 247,
+      "19": 857,
+      "45": 2248,
+      "9": 563,
+      "5": 344,
+      "39": 1346,
+      "31": 1211,
+      "2": 325,
+      "47": 2232,
+      "44": 2744,
+      "18": 1228,
+      "59": 453,
+      "16": 465,
+      "63": 394,
+      "23": 1874,
+      "50": 394,
+      "25": 628,
+      "15": 905,
+      "43": 1143,
+      "60": 491,
+      "54": 1181,
+      "61": 509,
+      "46": 2162,
+      "24": 305,
+      "22": 1544,
+      "34": 784,
+      "32": 232,
+      "62": 348,
+      "7": 357,
+      "33": 726,
+      "3": 354,
+      "40": 340,
+      "58": 344,
+      "11": 515,
+      "52": 697,
+      "29": 1380,
+      "10": 409,
+      "42": 989,
+      "57": 187,
+      "1": 156,
+      "48": 194,
+      "41": 432,
+      "49": 419,
+      "0": 140,
+      "56": 113
+    }
+  }
+}
