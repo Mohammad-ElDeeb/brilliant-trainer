@@ -1090,8 +1090,12 @@ body { padding-bottom: 68px; }
 @media (max-width: 380px) {
   #arena-header .brand-tagline { display: none; }
   #arena-header .brand-name { font-size: var(--fs-sm); }
-  .arena-hud .hud-pill { padding: 4px 7px; font-size: 10px; }
-  .arena-hud #xp, .arena-hud #rating { display: none; }
+  .arena-hud { gap: 3px; }
+  .arena-hud .hud-pill { padding: 0 6px; height: 24px; min-height: 24px; font-size: 10px; }
+  .arena-hud #xp, .arena-hud #rating { display: inline-flex; }
+  .arena-hud #level { min-width: 42px; }
+  .arena-hud #rating { min-width: 44px; }
+  .arena-hud #streak { min-width: 40px; }
 }
 
 
