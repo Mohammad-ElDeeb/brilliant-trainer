@@ -1,4 +1,4 @@
-const CACHE = "brilliant-v7";
+const CACHE = "brilliant-v10";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.json",
   "lib/chess.js.min.js",
