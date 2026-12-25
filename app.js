@@ -1164,7 +1164,7 @@ function updateHud() {
 }
 
 // ────────────────────────── Menu ──────────────────────────
-const APP_VERSION = "v5-2026-12-25";
+const APP_VERSION = "v7-2026-12-25";
 function openMenu() {
   show("menu");
   document.getElementById("diff-select").value = state.selectedDiff;
