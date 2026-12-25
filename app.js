@@ -60,6 +60,37 @@ function showView(name, opts = {}) {
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
 
+
+// ────────────────────────── View Router (Brilliant Arena) ──────────────────────────
+// Views live as <section data-view="NAME"> under #views. One is shown at a time.
+const VIEW_NAMES = ["home", "training", "collection", "progress", "settings"];
+let _activeView = "training";
+
+function showView(name, opts = {}) {
+  if (!VIEW_NAMES.includes(name)) return;
+  // Hide all views, show the target
+  for (const v of VIEW_NAMES) {
+    const el = document.querySelector('section[data-view="' + v + '"]');
+    if (el) el.classList.toggle("active", v === name);
+  }
+  // Sync nav
+  document.querySelectorAll("[data-nav]").forEach(a => {
+    a.classList.toggle("active", a.dataset.nav === name);
+  });
+  _activeView = name;
+  // On entering home: refresh dashboard
+  if (name === "home" && typeof renderHome === "function") renderHome();
+  if (name === "progress" && typeof renderProgressView === "function") renderProgressView();
+  if (name === "collection" && typeof renderCollectionView === "function") renderCollectionView();
+  if (name === "settings" && typeof renderSettingsView === "function") renderSettingsView();
+  // On entering training: ensure a position is loaded
+  if (name === "training" && !state.current) {
+    if (typeof nextPosition === "function") nextPosition();
+  }
+  // Scroll top
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
 import { Chess } from "./lib/chess.js.min.js";
 
 // ────────────────────────── Constants ──────────────────────────
@@ -1424,6 +1455,15 @@ function wire() {
       showView(v);
     });
   });
+  // Nav clicks
+  document.querySelectorAll("[data-nav]").forEach(a => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const v = a.dataset.nav;
+      document.body.setAttribute("data-active-view", v);
+      showView(v);
+    });
+  });
   const soundBtn = document.getElementById("sound-btn");
   if (soundBtn) soundBtn.addEventListener("click", toggleSound);
   const themeSel = document.getElementById("theme-select");
@@ -1486,6 +1526,8 @@ async function boot() {
   buildPool();
   await nextPosition();
   await renderRecentStrip();
+  document.body.setAttribute("data-active-view", "training");
+  if (typeof showView === "function") showView("training");
   document.body.setAttribute("data-active-view", "training");
   if (typeof showView === "function") showView("training");
   document.body.setAttribute("data-active-view", "training");
