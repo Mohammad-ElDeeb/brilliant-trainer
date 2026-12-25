@@ -215,7 +215,10 @@ function renderBoard() {
         cell.appendChild(img);
       }
 
-      cell.addEventListener("click", () => onSquareClick(sq));
+      cell.addEventListener("click", () => {
+        if (state._suppressClickUntil && Date.now() < state._suppressClickUntil) return;
+        onSquareClick(sq);
+      });
       boardEl.appendChild(cell);
       cells.push(cell);
     }
@@ -286,6 +289,7 @@ function setupDrag() {
     dragState = { sq, img, ghost: null, startX: e.clientX, startY: e.clientY, moved: false };
     img.style.opacity = "0.35";
     e.preventDefault();
+    try { cell.setPointerCapture(e.pointerId); } catch (err) {}
   });
 
   window.addEventListener("pointermove", (e) => {
@@ -323,6 +327,8 @@ function setupDrag() {
     if (!ds.moved) {
       // tap: fall through to onSquareClick
       onSquareClick(ds.sq);
+      // suppress the duplicate click event the browser fires right after
+      state._suppressClickUntil = Date.now() + 250;
       return;
     }
 
