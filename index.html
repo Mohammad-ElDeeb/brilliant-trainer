@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -17,6 +20,77 @@
 </head>
 <body data-version="v9-arena">
 <div id="app">
+
+  <!-- New: Brand header (replaces old topbar for Arena) -->
+  <header id="arena-header">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Brilliant Arena" class="brand-logo">
+      <div class="brand-text">
+        <span class="brand-name">Brilliant Arena</span>
+        <span class="brand-tagline">Discover the Move. Master the Game.</span>
+      </div>
+    </div>
+    <div class="arena-hud">
+      <span id="xp" class="hud-pill" title="XP"><b class="v">0</b></span>
+      <span id="streak" class="hud-pill" title="Streak">
+        <svg class="ring" viewBox="0 0 20 20"><circle class="ring-bg" cx="10" cy="10" r="8"/><circle class="ring-fg" cx="10" cy="10" r="8"/></svg>
+        <b class="v" id="streak-num">0</b>
+      </span>
+      <span id="level" class="hud-pill" title="Level"><b class="v">Lv 1</b></span>
+      <span id="rating" class="hud-pill" title="Rating"><b class="v">1500</b></span>
+    </div>
+  </header>
+
+  <!-- Bottom nav (mobile) / side nav (desktop) -->
+  <nav id="arena-nav" aria-label="Main">
+    <a href="#" data-nav="home" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#" data-nav="training" class="nav-item active">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8z"/></svg>
+      <span>Train</span>
+    </a>
+    <a href="#" data-nav="collection" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M8 19V5"/><path d="M12 19V5"/><path d="M16 19V5"/><path d="M20 19V5"/></svg>
+      <span>Legends</span>
+    </a>
+    <a href="#" data-nav="progress" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
+      <span>Progress</span>
+    </a>
+    <a href="#" data-nav="settings" class="nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <main id="views">
+    <!-- Home view -->
+    <section data-view="home" id="view-home">
+      <div id="home-content"></div>
+    </section>
+
+    <!-- Collection view -->
+    <section data-view="collection" id="view-collection">
+      <div id="collection-content"></div>
+    </section>
+
+    <!-- Progress view (renamed from dashboard) -->
+    <section data-view="progress" id="view-progress">
+      <div id="progress-content"></div>
+    </section>
+
+    <!-- Settings view -->
+    <section data-view="settings" id="view-settings">
+      <div id="settings-content"></div>
+    </section>
+  </main>
+
+  <!-- Existing training view (renamed) + legacy dashboard markup stays for compatibility -->
+  <div id="legacy-compat" style="display:none"></div>
+
+  <!-- Keep the old #view-game for now (still used by renderBoard) -->
 
   <!-- New: Brand header (replaces old topbar for Arena) -->
   <header id="arena-header">
