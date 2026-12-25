@@ -8,13 +8,14 @@ const CHUNK_SIZE = 1000;
 
 // ────────────────────────── Audio (Web Audio synthesis) ──────────────────────────
 class Sfx {
-  constructor() { this.ctx = null; }
+  constructor() { this.ctx = null; this.muted = false; }
   _ensure() {
     if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (this.ctx.state === "suspended") this.ctx.resume();
     return this.ctx;
   }
   _tone(freq, dur, type = "sine", gain = 0.18, delay = 0) {
+    if (this.muted) return;
     const ctx = this._ensure();
     const t0 = ctx.currentTime + delay;
     const o = ctx.createOscillator();
@@ -116,9 +117,14 @@ const state = {
   progress: {
     xp: 0,
     streak: 0,
+    bestStreak: 0,
     level: 1,
+    rating: 1500,
+    ratingAttempts: 0,
+    ratingWins: 0,
     seen: {},
   },
+  soundOn: true,
 };
 
 // ────────────────────────── Helpers ──────────────────────────
@@ -532,8 +538,17 @@ function finishSolved() {
   };
   state.progress.xp += state.attempts === 0 ? 10 : 5;
   state.progress.streak++;
+  if (state.progress.streak > (state.progress.bestStreak || 0)) state.progress.bestStreak = state.progress.streak;
+  // rating
+  const rdelta = calcRatingDelta(pos, state.attempts === 0);
+  state.progress.rating = Math.max(100, (state.progress.rating || 1500) + rdelta);
+  state.progress.ratingAttempts = (state.progress.ratingAttempts || 0) + 1;
+  if (state.attempts === 0) state.progress.ratingWins = (state.progress.ratingWins || 0) + 1;
+  flashRatingDelta(rdelta);
+  renderTacticBadges(pos);
   saveProgress();
   updateHud();
+  renderRecentStrip();
   saveHistory({
     key: pos.g + ":" + pos.n,
     ok: true,
@@ -572,8 +587,14 @@ function revealSolution(msg) {
     last: Date.now(),
   };
   state.progress.streak = 0;
+  const rdelta2 = calcRatingDelta(pos, false);
+  state.progress.rating = Math.max(100, (state.progress.rating || 1500) + rdelta2);
+  state.progress.ratingAttempts = (state.progress.ratingAttempts || 0) + 1;
+  flashRatingDelta(rdelta2);
+  renderTacticBadges(pos);
   saveProgress();
   updateHud();
+  renderRecentStrip();
   saveHistory({
     key: pos.g + ":" + pos.n,
     ok: false,
@@ -618,6 +639,8 @@ async function nextPosition() {
   hide("verdict");
   hide("explanation");
   hide("next-btn");
+  const tb = document.getElementById("tactic-badges");
+  if (tb) tb.classList.add("hidden");
   show("hint-btn");
   show("reveal-btn");
   state.userMoves = [];
@@ -914,13 +937,86 @@ async function loadProgress() {
   try {
     const p = await dbGet("progress", "progress");
     if (p) state.progress = { ...state.progress, ...p };
+    const s = await dbGet("prefs", "sound");
+    if (s !== undefined) state.soundOn = s;
   } catch (e) { console.warn(e); }
+}
+
+function applySoundToggle() {
+  const btn = document.getElementById("sound-btn");
+  if (btn) btn.textContent = state.soundOn ? "🔊" : "🔇";
+  sfx.muted = !state.soundOn;
+}
+
+async function toggleSound() {
+  state.soundOn = !state.soundOn;
+  applySoundToggle();
+  try { await dbSet("prefs", "sound", state.soundOn); } catch (e) {}
+}
+
+function calcRatingDelta(pos, solved) {
+  // Use difficulty bucket as puzzle rating (pos.r is too high — pros)
+  const DIFF_RATING = { easy: 1400, medium: 1700, hard: 2000, expert: 2400 };
+  const puzzleRating = DIFF_RATING[pos.d] || 1700;
+  const userRating = state.progress.rating || 1500;
+  const expected = 1 / (1 + Math.pow(10, (puzzleRating - userRating) / 400));
+  const K = 24;
+  const delta = solved ? Math.round(K * (1 - expected)) : Math.round(K * (0 - expected));
+  return delta;
+}
+
+function flashRatingDelta(delta) {
+  const el = document.createElement("div");
+  el.className = "rating-delta" + (delta < 0 ? " neg" : "");
+  el.textContent = (delta >= 0 ? "+" : "") + delta + " ⭐";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1600);
+}
+
+function renderTacticBadges(pos) {
+  const el = document.getElementById("tactic-badges");
+  if (!el) return;
+  const badges = [];
+  const motif = pos.o || "";
+  if (["queen_sac", "rook_sac", "minor_sac", "pawn_sac"].includes(motif)) badges.push({ cls: "tb-sacrifice", label: "Sacrifice" });
+  const san = pos.m || "";
+  if (san.includes("+") || san.includes("#")) badges.push({ cls: "tb-check", label: "Check" });
+  if (san.includes("=")) badges.push({ cls: "tb-promotion", label: "Promotion" });
+  if (san.includes("x")) badges.push({ cls: "tb-capture", label: "Capture" });
+  if (!san.includes("x") && !san.includes("+") && !san.includes("#") && !san.includes("=")) {
+    badges.push({ cls: "tb-quiet", label: "Quiet move" });
+  }
+  // Phase
+  const ply = pos.n || 0;
+  const phase = ply < 20 ? "Opening" : ply > 60 ? "Endgame" : "Middlegame";
+  badges.push({ cls: "tb-quiet", label: phase });
+
+  if (!badges.length) { el.classList.add("hidden"); return; }
+  el.innerHTML = badges.map(b => '<span class="tactic-badge ' + b.cls + '">' + b.label + '</span>').join("");
+  el.classList.remove("hidden");
+}
+
+async function renderRecentStrip() {
+  const el = document.getElementById("recent-strip");
+  if (!el) return;
+  const hist = (await dbGet("history", "all")) || [];
+  const recent = hist.slice(0, 12);
+  if (!recent.length) { el.classList.add("hidden"); return; }
+  el.classList.remove("hidden");
+  el.innerHTML = recent.map(h => {
+    const cls = h.ok ? "ok" : "fail";
+    const sym = h.ok ? "✓" : "✗";
+    const motif = (h.motif || "").replace("_sac", "").replace("_", " ");
+    return '<div class="recent-chip ' + cls + '">' + sym + ' ' + motif + '</div>';
+  }).join("");
 }
 
 function updateHud() {
   document.getElementById("xp").textContent = "⚡ " + state.progress.xp;
   document.getElementById("streak").textContent = "🔥 " + state.progress.streak;
   document.getElementById("level").textContent = "Lv " + (Math.floor(state.progress.xp / 100) + 1);
+  const rEl = document.getElementById("rating");
+  if (rEl) rEl.textContent = "⭐ " + (state.progress.rating || 1500);
 }
 
 // ────────────────────────── Menu ──────────────────────────
@@ -929,6 +1025,8 @@ function openMenu() {
   document.getElementById("diff-select").value = state.selectedDiff;
   document.getElementById("motif-select").value = state.selectedMotif;
   document.getElementById("player-select").value = state.selectedPlayer;
+  const themeSel = document.getElementById("theme-select");
+  if (themeSel) themeSel.value = document.documentElement.getAttribute("data-board") || "default";
   const seen = Object.keys(state.progress.seen).length;
   document.getElementById("stat-line").textContent = "Seen: " + seen + " / " + state.index.length + " positions";
 }
@@ -991,16 +1089,36 @@ function wire() {
   document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
   document.getElementById("save-btn").addEventListener("click", toggleSave);
   document.getElementById("heatmap-btn").addEventListener("click", toggleHeatmap);
+  const soundBtn = document.getElementById("sound-btn");
+  if (soundBtn) soundBtn.addEventListener("click", toggleSound);
+  const themeSel = document.getElementById("theme-select");
+  if (themeSel) {
+    themeSel.addEventListener("change", async () => {
+      const v = themeSel.value;
+      if (v === "default") document.documentElement.removeAttribute("data-board");
+      else document.documentElement.setAttribute("data-board", v);
+      try { await dbSet("prefs", "theme", v); } catch (e) {}
+    });
+  }
 }
 
 // ────────────────────────── Boot ──────────────────────────
 async function boot() {
+  // load theme before wire so UI can reflect it
+  try {
+    const t = await dbGet("prefs", "theme");
+    if (t && t !== "default") document.documentElement.setAttribute("data-board", t);
+    const ts = document.getElementById("theme-select");
+    if (ts && t) ts.value = t;
+  } catch (e) {}
   wire();
   await loadProgress();
+  applySoundToggle();
   await loadIndex();
   updateHud();
   buildPool();
   await nextPosition();
+  await renderRecentStrip();
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW:", e));
   }

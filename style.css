@@ -244,3 +244,125 @@ main { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 8px; 
   .hud { font-size: 13px; gap: 10px; }
   .btn { font-size: 14px; padding: 10px; }
 }
+
+
+/* ═══ Fonts ═══ */
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif;
+}
+.coords, .h-time, .stat-row b, code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ═══ Puzzle rating badge ═══ */
+#rating {
+  color: #f7c948;
+  font-weight: 700;
+}
+
+/* ═══ Tactic badges ═══ */
+#tactic-badges {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  justify-content: center; padding: 4px 0;
+}
+.tactic-badge {
+  padding: 3px 10px; border-radius: 12px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid transparent;
+}
+.tb-sacrifice { background: rgba(247, 201, 72, 0.18); color: #f7c948; border-color: rgba(247, 201, 72, 0.35); }
+.tb-fork, .tb-skewer { background: rgba(129, 182, 76, 0.18); color: var(--accent); border-color: rgba(129, 182, 76, 0.35); }
+.tb-pin { background: rgba(100, 149, 237, 0.18); color: #6495ed; border-color: rgba(100, 149, 237, 0.35); }
+.tb-trap { background: rgba(232, 163, 61, 0.18); color: var(--warn); border-color: rgba(232, 163, 61, 0.35); }
+.tb-hanging { background: rgba(211, 51, 51, 0.18); color: var(--danger); border-color: rgba(211, 51, 51, 0.35); }
+.tb-quiet { background: rgba(155, 152, 148, 0.18); color: var(--muted); border-color: rgba(155, 152, 148, 0.35); }
+.tb-check { background: rgba(255, 100, 100, 0.18); color: #ff6464; border-color: rgba(255, 100, 100, 0.35); }
+.tb-capture { background: rgba(180, 180, 180, 0.15); color: var(--text); border-color: rgba(180, 180, 180, 0.3); }
+.tb-promotion { background: rgba(247, 201, 72, 0.25); color: #f7c948; border-color: rgba(247, 201, 72, 0.5); }
+
+/* ═══ Recent answers strip ═══ */
+#recent-strip {
+  display: flex; gap: 4px; overflow-x: auto;
+  padding: 4px 2px; scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#recent-strip::-webkit-scrollbar { display: none; }
+.recent-chip {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 3px;
+  padding: 4px 8px; border-radius: 10px;
+  font-size: 11px; font-weight: 600;
+  background: var(--panel);
+}
+.recent-chip.ok { background: rgba(129, 182, 76, 0.18); color: var(--accent); }
+.recent-chip.fail { background: rgba(211, 51, 51, 0.18); color: var(--danger); }
+
+/* ═══ Rating delta flash ═══ */
+.rating-delta {
+  position: absolute;
+  right: 12px; top: 50px;
+  font-size: 14px; font-weight: 700;
+  padding: 3px 10px; border-radius: 8px;
+  background: rgba(26, 26, 46, 0.95);
+  color: var(--accent);
+  animation: deltaFade 1.5s ease forwards;
+  pointer-events: none; z-index: 50;
+}
+.rating-delta.neg { color: var(--danger); }
+@keyframes deltaFade {
+  0% { opacity: 0; transform: translateY(8px); }
+  15% { opacity: 1; transform: translateY(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ═══ Board themes (from ChessVault) — all use CSS vars our renderBoard reads ═══ */
+:root[data-board='default'], [data-board='default'] {
+  --light: #ebecd0; --dark: #739552;
+  --coord-on-light: #4a5a30; --coord-on-dark: #2a3a18;
+}
+:root[data-board='green'], [data-board='green'] {
+  --light: oklch(95% 0.045 105); --dark: oklch(65% 0.095 135);
+  --coord-on-light: oklch(40% 0.08 135); --coord-on-dark: oklch(32% 0.08 135);
+}
+:root[data-board='brown'], [data-board='brown'] {
+  --light: oklch(89% 0.045 85); --dark: oklch(66% 0.065 65);
+  --coord-on-light: oklch(45% 0.06 65); --coord-on-dark: oklch(35% 0.06 65);
+}
+:root[data-board='blue'], [data-board='blue'] {
+  --light: oklch(92% 0.018 240); --dark: oklch(62% 0.065 245);
+  --coord-on-light: oklch(42% 0.06 245); --coord-on-dark: oklch(32% 0.06 245);
+}
+:root[data-board='slate'], [data-board='slate'] {
+  --light: oklch(87% 0.006 260); --dark: oklch(55% 0.018 260);
+  --coord-on-light: oklch(38% 0.02 260); --coord-on-dark: oklch(78% 0.02 260);
+}
+:root[data-board='lavender'], [data-board='lavender'] {
+  --light: oklch(93% 0.02 300); --dark: oklch(64% 0.058 300);
+  --coord-on-light: oklch(44% 0.055 300); --coord-on-dark: oklch(34% 0.055 300);
+}
+:root[data-board='rosewood'], [data-board='rosewood'] {
+  --light: oklch(92% 0.025 30); --dark: oklch(61% 0.065 25);
+  --coord-on-light: oklch(41% 0.06 25); --coord-on-dark: oklch(31% 0.06 25);
+}
+:root[data-board='ink'], [data-board='ink'] {
+  --light: oklch(93% 0.014 92); --dark: oklch(54% 0.028 250);
+  --coord-on-light: oklch(35% 0.03 250); --coord-on-dark: oklch(82% 0.02 92);
+}
+:root[data-board='wood'], [data-board='wood'] {
+  --light: oklch(91% 0.042 84); --dark: oklch(58% 0.135 49);
+  --coord-on-light: oklch(38% 0.1 49); --coord-on-dark: oklch(28% 0.1 49);
+}
+:root[data-board='charcoal'], [data-board='charcoal'] {
+  --light: oklch(56% 0.008 260); --dark: oklch(39% 0.008 260);
+  --coord-on-light: oklch(20% 0.008 260); --coord-on-dark: oklch(75% 0.008 260);
+}
+:root[data-board='khaki'], [data-board='khaki'] {
+  --light: oklch(94% 0 90); --dark: oklch(72% 0.024 87);
+  --coord-on-light: oklch(45% 0.025 87); --coord-on-dark: oklch(35% 0.025 87);
+}
+:root[data-board='tan'], [data-board='tan'] {
+  --light: oklch(96% 0 90); --dark: oklch(75% 0.093 70);
+  --coord-on-light: oklch(48% 0.08 70); --coord-on-dark: oklch(38% 0.08 70);
+}
+

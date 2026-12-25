@@ -1,9 +1,14 @@
+brilliant-trainer/index.html 已读完，全文 126 行，往下看：
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1a1a2e">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Brilliant Trainer</title>
@@ -16,8 +21,10 @@
       <span id="xp" title="XP">⚡ 0</span>
       <span id="streak" title="Streak">🔥 0</span>
       <span id="level" title="Level">Lv 1</span>
+      <span id="rating" title="Puzzle Rating">⭐ 1500</span>
     </div>
     <div class="tb-buttons">
+      <button id="sound-btn" class="icon-btn" title="Sound">🔊</button>
       <button id="dashboard-btn" class="icon-btn" title="Dashboard">📊</button>
       <button id="menu-btn" class="icon-btn" title="Settings">☰</button>
     </div>
@@ -56,7 +63,10 @@
 
     <div id="prompt">White to move — find the best move</div>
     <div id="verdict" class="hidden"></div>
+    <div id="tactic-badges" class="hidden"></div>
     <div id="explanation" class="hidden"></div>
+
+    <div id="recent-strip" class="hidden"></div>
 
     <div id="controls">
       <button id="hint-btn" class="btn secondary">💡 Hint</button>
@@ -110,6 +120,22 @@
           <option value="all">All</option>
         </select>
       </label>
+      <label>Board theme
+        <select id="theme-select">
+          <option value="default">Default</option>
+          <option value="green">Green</option>
+          <option value="brown">Brown</option>
+          <option value="blue">Blue</option>
+          <option value="slate">Slate</option>
+          <option value="lavender">Lavender</option>
+          <option value="rosewood">Rosewood</option>
+          <option value="ink">Ink</option>
+          <option value="wood">Wood (textured)</option>
+          <option value="charcoal">Charcoal</option>
+          <option value="khaki">Khaki</option>
+          <option value="tan">Tan</option>
+        </select>
+      </label>
       <div class="menu-actions">
         <button id="export-btn" class="btn secondary">⬇ Export progress</button>
         <button id="import-btn" class="btn secondary">⬆ Import</button>
@@ -123,3 +149,6 @@
 <script type="module" src="app.js"></script>
 </body>
 </html>
+
+
+(全文 126 行都在这儿了)
