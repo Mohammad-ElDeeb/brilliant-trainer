@@ -30,66 +30,13 @@ function showView(name, opts = {}) {
 }
 
 
-// ────────────────────────── View Router (Brilliant Arena) ──────────────────────────
-// Views live as <section data-view="NAME"> under #views. One is shown at a time.
-const VIEW_NAMES = ["home", "training", "collection", "progress", "settings"];
-let _activeView = "training";
-
-function showView(name, opts = {}) {
-  if (!VIEW_NAMES.includes(name)) return;
-  // Hide all views, show the target
-  for (const v of VIEW_NAMES) {
-    const el = document.querySelector('section[data-view="' + v + '"]');
-    if (el) el.classList.toggle("active", v === name);
-  }
-  // Sync nav
-  document.querySelectorAll("[data-nav]").forEach(a => {
-    a.classList.toggle("active", a.dataset.nav === name);
-  });
-  _activeView = name;
-  // On entering home: refresh dashboard
-  if (name === "home" && typeof renderHome === "function") renderHome();
-  if (name === "progress" && typeof renderProgressView === "function") renderProgressView();
-  if (name === "collection" && typeof renderCollectionView === "function") renderCollectionView();
-  if (name === "settings" && typeof renderSettingsView === "function") renderSettingsView();
-  // On entering training: ensure a position is loaded
-  if (name === "training" && !state.current) {
-    if (typeof nextPosition === "function") nextPosition();
-  }
-  // Scroll top
-  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-}
 
 
-// ────────────────────────── View Router (Brilliant Arena) ──────────────────────────
-// Views live as <section data-view="NAME"> under #views. One is shown at a time.
-const VIEW_NAMES = ["home", "training", "collection", "progress", "settings"];
-let _activeView = "training";
 
-function showView(name, opts = {}) {
-  if (!VIEW_NAMES.includes(name)) return;
-  // Hide all views, show the target
-  for (const v of VIEW_NAMES) {
-    const el = document.querySelector('section[data-view="' + v + '"]');
-    if (el) el.classList.toggle("active", v === name);
-  }
-  // Sync nav
-  document.querySelectorAll("[data-nav]").forEach(a => {
-    a.classList.toggle("active", a.dataset.nav === name);
-  });
-  _activeView = name;
-  // On entering home: refresh dashboard
-  if (name === "home" && typeof renderHome === "function") renderHome();
-  if (name === "progress" && typeof renderProgressView === "function") renderProgressView();
-  if (name === "collection" && typeof renderCollectionView === "function") renderCollectionView();
-  if (name === "settings" && typeof renderSettingsView === "function") renderSettingsView();
-  // On entering training: ensure a position is loaded
-  if (name === "training" && !state.current) {
-    if (typeof nextPosition === "function") nextPosition();
-  }
-  // Scroll top
-  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-}
+
+
+
+
 
 import { Chess } from "./lib/chess.js.min.js";
 
@@ -1464,6 +1411,15 @@ function wire() {
       showView(v);
     });
   });
+  // Nav clicks
+  document.querySelectorAll("[data-nav]").forEach(a => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const v = a.dataset.nav;
+      document.body.setAttribute("data-active-view", v);
+      showView(v);
+    });
+  });
   const soundBtn = document.getElementById("sound-btn");
   if (soundBtn) soundBtn.addEventListener("click", toggleSound);
   const themeSel = document.getElementById("theme-select");
@@ -1478,6 +1434,244 @@ function wire() {
 }
 
 // ────────────────────────── Boot ──────────────────────────
+
+// ══════════════════════════════════════════════════════════════
+// BRILLIANT ARENA — View Renderers
+// ══════════════════════════════════════════════════════════════
+
+function renderHome() {
+  const el = document.getElementById("home-content");
+  if (!el) return;
+  const p = state.progress || {};
+  const xp = p.xp || 0;
+  const level = Math.floor(xp / 100) + 1;
+  const xpInLevel = xp % 100;
+  const streak = p.streak || 0;
+  const best = p.bestStreak || 0;
+  const rating = p.rating || 1500;
+  const solved = p.ratingWins || 0;
+  const attempts = p.ratingAttempts || 0;
+  const accuracy = attempts ? Math.round(solved / attempts * 100) : 0;
+  const today = typeof state.todayCount === "number" ? state.todayCount : 0;
+  const goal = state.dailyGoal || 0;
+  const goalPct = goal ? Math.min(100, Math.round(today / goal * 100)) : 0;
+  const player = (state.players && state.players[0]) || { name: "DanielNaroditsky", count: 0 };
+
+  el.innerHTML =
+    '<div class="home-wrap">' +
+    '<div class="home-welcome">' +
+      '<div class="welcome-text">' +
+        '<h1>Welcome back, Champion</h1>' +
+        '<p class="welcome-sub">Your next brilliant move starts here.</p>' +
+      '</div>' +
+      '<div class="welcome-level">' +
+        '<div class="lvl-badge"><span class="lvl-label">Level</span><span class="lvl-num">' + level + '</span></div>' +
+        '<div class="lvl-xp"><div class="lvl-xp-bar"><div class="lvl-xp-fill" style="width:' + xpInLevel + '%"></div></div>' +
+        '<span class="lvl-xp-text">' + xpInLevel + ' / 100 XP</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="home-grid">' +
+      '<div class="home-left">' +
+        '<div class="daily-card">' +
+          '<div class="daily-head"><span class="daily-badge">DAILY</span><h2>Daily Challenge</h2></div>' +
+          '<p class="daily-desc">One featured position from today\'s selected player. Solve it to extend your streak.</p>' +
+          '<div class="daily-meta"><span>Player: <b>' + player.name + '</b></span><span>Available: <b>' + player.count.toLocaleString() + '</b></span></div>' +
+          '<div class="daily-progress"><div class="daily-progress-bar" style="width:' + goalPct + '%"></div></div>' +
+          '<div class="daily-progress-text">' + today + ' / ' + (goal || "\u221e") + ' today</div>' +
+          '<button class="btn primary daily-start" id="home-start-btn">Start Training \u2192</button>' +
+        '</div>' +
+        '<div class="mode-grid">' +
+          '<div class="mode-card" data-nav="training"><div class="mode-icon">\u265e</div><h3>Brilliant Moves</h3><p>Solve positions where the move was genuinely brilliant.</p><span class="mode-arrow">\u2192</span></div>' +
+          '<div class="mode-card" data-nav="progress"><div class="mode-icon">\ud83d\udcca</div><h3>Your Progress</h3><p>Track accuracy, streaks, and category performance.</p><span class="mode-arrow">\u2192</span></div>' +
+          '<div class="mode-card" data-nav="collection"><div class="mode-icon">\u265b</div><h3>Legends</h3><p>Train on positions from 6 grandmaster collections.</p><span class="mode-arrow">\u2192</span></div>' +
+          '<div class="mode-card" data-nav="settings"><div class="mode-icon">\u2699</div><h3>Settings</h3><p>Themes, difficulty, sound, and training preferences.</p><span class="mode-arrow">\u2192</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="home-right">' +
+        '<div class="stats-panel"><h3>Your Stats</h3><div class="stat-grid">' +
+          '<div class="stat-tile"><span class="stat-value">' + xp + '</span><span class="stat-label">Total XP</span></div>' +
+          '<div class="stat-tile"><span class="stat-value">' + streak + '</span><span class="stat-label">Streak</span></div>' +
+          '<div class="stat-tile"><span class="stat-value">' + solved + '</span><span class="stat-label">Solved</span></div>' +
+          '<div class="stat-tile"><span class="stat-value">' + accuracy + '%</span><span class="stat-label">Accuracy</span></div>' +
+          '<div class="stat-tile"><span class="stat-value">' + rating + '</span><span class="stat-label">Rating</span></div>' +
+          '<div class="stat-tile"><span class="stat-value">' + best + '</span><span class="stat-label">Best Streak</span></div>' +
+        '</div></div>' +
+      '</div>' +
+    '</div>' +
+    '</div>';
+
+  el.querySelectorAll("[data-nav]").forEach(a => {
+    a.addEventListener("click", () => {
+      const v = a.dataset.nav;
+      document.body.setAttribute("data-active-view", v);
+      showView(v);
+    });
+  });
+  const start = el.querySelector("#home-start-btn");
+  if (start) start.addEventListener("click", () => {
+    document.body.setAttribute("data-active-view", "training");
+    showView("training");
+  });
+}
+
+function renderCollectionView() {
+  const el = document.getElementById("collection-content");
+  if (!el) return;
+  const players = state.players || [];
+  el.innerHTML =
+    '<div class="view-header"><h1>Grandmaster Collection</h1><p>Six players. Tens of thousands of brilliant positions. Pick your opponent.</p></div>' +
+    '<div class="collection-grid">' +
+    players.map(p =>
+      '<div class="player-card" data-player="' + p.name + '">' +
+        '<div class="player-card-avatar">' + p.name.slice(0, 1) + '</div>' +
+        '<div class="player-card-info"><h3>' + p.name + '</h3><span class="player-card-count">' + p.count.toLocaleString() + ' positions</span></div>' +
+        '<div class="player-card-arrow">\u2192</div>' +
+      '</div>'
+    ).join("") +
+    '</div>';
+  el.querySelectorAll(".player-card").forEach(c => {
+    c.addEventListener("click", () => {
+      state.selectedPlayer = c.dataset.player;
+      buildPool();
+      document.body.setAttribute("data-active-view", "training");
+      showView("training");
+      if (typeof nextPosition === "function") nextPosition();
+    });
+  });
+}
+
+function renderProgressView() {
+  const el = document.getElementById("progress-content");
+  if (!el) return;
+  el.innerHTML =
+    '<div class="view-header"><h1>Your Progress</h1><p>Detailed breakdown of everything you\'ve trained.</p></div>' +
+    '<div class="tabs">' +
+      '<button class="tab active" data-tab="stats">Stats</button>' +
+      '<button class="tab" data-tab="history">History</button>' +
+      '<button class="tab" data-tab="saved">Saved</button>' +
+    '</div>' +
+    '<div id="progress-stats" class="tab-content"></div>' +
+    '<div id="progress-history" class="tab-content hidden"></div>' +
+    '<div id="progress-saved" class="tab-content hidden"></div>';
+
+  // Map progress-* ids to legacy tab-* ids temporarily so existing render functions work
+  function renderInto(sourceId, targetId, fn) {
+    const src = document.getElementById(sourceId);
+    if (!src) return;
+    const old = document.getElementById(targetId);
+    if (old) old.id = "old-" + targetId;
+    src.id = targetId;
+    try { fn(); } finally { src.id = sourceId; }
+  }
+
+  el.querySelectorAll(".tab").forEach(t => {
+    t.addEventListener("click", () => {
+      el.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+      ["stats", "history", "saved"].forEach(x => {
+        const c = el.querySelector("#progress-" + x);
+        if (c) c.classList.toggle("hidden", x !== t.dataset.tab);
+      });
+      if (t.dataset.tab === "stats") renderInto("progress-stats", "tab-stats", renderStats);
+      else if (t.dataset.tab === "history") renderInto("progress-history", "tab-history", renderHistory);
+      else if (t.dataset.tab === "saved") renderInto("progress-saved", "tab-saved", renderSaved);
+    });
+  });
+  // Initial render
+  renderInto("progress-stats", "tab-stats", renderStats);
+}
+
+function renderSettingsView() {
+  const el = document.getElementById("settings-content");
+  if (!el) return;
+  el.innerHTML =
+    '<div class="view-header"><h1>Settings</h1><p>Customize your arena.</p></div>' +
+    '<div class="settings-section"><h3>Board</h3>' +
+      '<label>Board theme<select id="settings-theme">' +
+        '<option value="default">Default</option><option value="green">Green</option>' +
+        '<option value="brown">Brown</option><option value="blue">Blue</option>' +
+        '<option value="slate">Slate</option><option value="lavender">Lavender</option>' +
+        '<option value="rosewood">Rosewood</option><option value="ink">Ink</option>' +
+        '<option value="wood">Wood</option><option value="charcoal">Charcoal</option>' +
+        '<option value="khaki">Khaki</option><option value="tan">Tan</option>' +
+      '</select></label></div>' +
+    '<div class="settings-section"><h3>Training</h3>' +
+      '<label>Difficulty<select id="settings-diff">' +
+        '<option value="easy">Easy</option><option value="medium">Medium</option>' +
+        '<option value="hard">Hard</option><option value="expert">Expert</option>' +
+        '<option value="all">Mixed</option>' +
+      '</select></label>' +
+      '<label>Motif<select id="settings-motif">' +
+        '<option value="all">All</option><option value="queen_sac">Queen sac</option>' +
+        '<option value="rook_sac">Rook sac</option><option value="minor_sac">Minor sac</option>' +
+        '<option value="pawn_sac">Pawn sac</option><option value="quiet">Quiet</option>' +
+        '<option value="capture">Capture</option>' +
+      '</select></label>' +
+      '<label>Time control<select id="settings-time">' +
+        '<option value="all">All</option><option value="bullet">Bullet</option>' +
+        '<option value="blitz">Blitz</option><option value="rapid">Classic</option>' +
+      '</select></label></div>' +
+    '<div class="settings-section"><h3>Preferences</h3>' +
+      '<label class="toggle-label"><input type="checkbox" id="settings-restart"> Restart puzzle on wrong move</label>' +
+      '<label class="toggle-label"><input type="checkbox" id="settings-srs"> Spaced repetition mode</label>' +
+      '<label>Daily goal<select id="settings-goal">' +
+        '<option value="0">Off</option><option value="5">5 puzzles</option>' +
+        '<option value="10">10 puzzles</option><option value="20">20 puzzles</option>' +
+        '<option value="30">30 puzzles</option>' +
+      '</select></label></div>' +
+    '<div class="settings-section"><h3>Data</h3>' +
+      '<button class="btn secondary" id="settings-export">\u2b07 Export progress</button>' +
+      '<button class="btn secondary" id="settings-import">\u2b06 Import</button>' +
+      '<input type="file" id="settings-import-file" accept=".json" style="display:none">' +
+    '</div>' +
+    '<p class="stat-line" id="settings-stat"></p>';
+
+  const themeSel = el.querySelector("#settings-theme");
+  themeSel.value = document.documentElement.getAttribute("data-board") || "default";
+  themeSel.addEventListener("change", async () => {
+    const v = themeSel.value;
+    if (v === "default") document.documentElement.removeAttribute("data-board");
+    else document.documentElement.setAttribute("data-board", v);
+    try { await dbSet("prefs", "theme", v); } catch (e) {}
+  });
+  const diffSel = el.querySelector("#settings-diff");
+  diffSel.value = state.selectedDiff || "hard";
+  diffSel.addEventListener("change", () => { state.selectedDiff = diffSel.value; buildPool(); });
+  const motifSel = el.querySelector("#settings-motif");
+  motifSel.value = state.selectedMotif || "all";
+  motifSel.addEventListener("change", () => { state.selectedMotif = motifSel.value; buildPool(); });
+  const timeSel = el.querySelector("#settings-time");
+  timeSel.value = state.selectedTime || "all";
+  timeSel.addEventListener("change", async () => {
+    state.selectedTime = timeSel.value; buildPool();
+    try { await dbSet("prefs", "time", state.selectedTime); } catch (e) {}
+  });
+  const restartCb = el.querySelector("#settings-restart");
+  restartCb.checked = !!state.restartOnMistake;
+  restartCb.addEventListener("change", async () => {
+    state.restartOnMistake = restartCb.checked;
+    try { await dbSet("prefs", "restartOnMistake", state.restartOnMistake); } catch (e) {}
+  });
+  const srsCb = el.querySelector("#settings-srs");
+  srsCb.checked = !!state.srsMode;
+  srsCb.addEventListener("change", async () => {
+    state.srsMode = srsCb.checked;
+    try { await dbSet("prefs", "srsMode", state.srsMode); } catch (e) {}
+  });
+  const goalSel = el.querySelector("#settings-goal");
+  goalSel.value = String(state.dailyGoal || 10);
+  goalSel.addEventListener("change", async () => {
+    state.dailyGoal = parseInt(goalSel.value, 10) || 0;
+    try { await dbSet("prefs", "dailyGoal", state.dailyGoal); } catch (e) {}
+  });
+  el.querySelector("#settings-export").addEventListener("click", exportProgress);
+  el.querySelector("#settings-import").addEventListener("click", () => el.querySelector("#settings-import-file").click());
+  el.querySelector("#settings-import-file").addEventListener("change", (e) => {
+    if (e.target.files[0]) importProgress(e.target.files[0]);
+  });
+  el.querySelector("#settings-stat").textContent = "Brilliant Arena \u00b7 " + APP_VERSION;
+}
+
+
 async function boot() {
   // load theme before wire so UI can reflect it
   try {
@@ -1526,6 +1720,8 @@ async function boot() {
   buildPool();
   await nextPosition();
   await renderRecentStrip();
+  document.body.setAttribute("data-active-view", "training");
+  if (typeof showView === "function") showView("training");
   document.body.setAttribute("data-active-view", "training");
   if (typeof showView === "function") showView("training");
   document.body.setAttribute("data-active-view", "training");

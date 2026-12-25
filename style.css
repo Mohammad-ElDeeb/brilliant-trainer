@@ -1470,3 +1470,206 @@ body { padding-bottom: 68px; }
   .arena-hud #xp, .arena-hud #rating { display: none; }
 }
 
+
+
+/* ═══════════════════════════════════════════════════════════════
+   BRILLIANT ARENA — Shell, Navigation, Responsive
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Arena header (brand) */
+#arena-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(20,26,35,0.96), rgba(15,17,23,0.96));
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky; top: 0; z-index: 40;
+}
+#arena-header .brand {
+  display: flex; align-items: center; gap: 10px;
+  min-width: 0;
+}
+#arena-header .brand-logo {
+  width: 36px; height: 36px; flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(52,211,153,0.35));
+}
+#arena-header .brand-text {
+  display: flex; flex-direction: column; min-width: 0;
+}
+#arena-header .brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+#arena-header .brand-tagline {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.arena-hud {
+  display: flex; gap: 6px; align-items: center;
+}
+.arena-hud .hud-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  transition: all var(--dur-fast) var(--ease-out);
+  cursor: default;
+}
+.arena-hud .hud-pill:hover {
+  border-color: var(--emerald);
+  box-shadow: 0 0 12px rgba(52,211,153,0.2);
+}
+.arena-hud #xp { color: var(--gold); }
+.arena-hud #streak { color: var(--gold-light); }
+.arena-hud #level { color: var(--emerald); }
+.arena-hud #rating { color: var(--gold); }
+
+/* Navigation — bottom bar on mobile, left sidebar on desktop */
+#arena-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-around; align-items: stretch;
+  background: rgba(15,17,23,0.96);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+#arena-nav .nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px;
+  padding: 8px 4px 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  position: relative;
+}
+#arena-nav .nav-item svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+#arena-nav .nav-item:hover,
+#arena-nav .nav-item.active {
+  color: var(--emerald);
+}
+#arena-nav .nav-item.active svg {
+  transform: scale(1.08);
+}
+#arena-nav .nav-item.active::after {
+  content: "";
+  position: absolute; top: 0; left: 25%; right: 25%;
+  height: 2px;
+  background: var(--emerald);
+  border-radius: 0 0 2px 2px;
+  box-shadow: 0 0 12px rgba(52,211,153,0.6);
+}
+
+/* Views container */
+#views {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+#views > section[data-view] {
+  display: none;
+  width: 100%;
+}
+#views > section[data-view].active {
+  display: block;
+}
+
+/* But existing training view lives outside #views for now — we toggle it */
+#view-game {
+  display: block;
+  flex: 1;
+  overflow-y: auto;
+}
+body[data-active-view="training"] #view-game { display: flex; }
+body:not([data-active-view="training"]) #view-game { display: none; }
+
+/* Bottom padding so content isn't hidden behind the bottom nav on mobile */
+body { padding-bottom: 68px; }
+#app { min-height: 100dvh; }
+
+/* ── Desktop layout ── */
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  #app {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "nav header"
+      "nav main";
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 100dvh;
+  }
+  #arena-header { grid-area: header; }
+  #arena-nav {
+    grid-area: nav;
+    position: static;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 16px 12px;
+    border-top: none;
+    border-right: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+    overflow-y: auto;
+  }
+  #arena-nav .nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    font-size: var(--fs-sm);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  #arena-nav .nav-item.active {
+    background: rgba(52,211,153,0.12);
+    color: var(--emerald-light);
+  }
+  #arena-nav .nav-item.active::after { display: none; }
+  #arena-nav .nav-item.active svg { transform: none; }
+  #views, #view-game {
+    grid-column: 2;
+    grid-row: 2;
+    overflow-y: auto;
+  }
+  #arena-nav .nav-item span { display: inline; }
+  #arena-header .brand-tagline { display: inline; }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 380px) {
+  #arena-header .brand-tagline { display: none; }
+  #arena-header .brand-name { font-size: var(--fs-sm); }
+  .arena-hud .hud-pill { padding: 4px 7px; font-size: 10px; }
+  .arena-hud #xp, .arena-hud #rating { display: none; }
+}
+
