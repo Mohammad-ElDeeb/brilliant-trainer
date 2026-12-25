@@ -200,6 +200,7 @@ main {
 
 /* ═══ Board ═══ */
 #board-wrap {
+  flex-shrink: 0;
   position: relative; direction: ltr; width: 100%; aspect-ratio: 1 / 1;
   border-radius: var(--r-md); overflow: hidden;
   box-shadow:
@@ -656,3 +657,24 @@ main {
   --light: oklch(96% 0 90); --dark: oklch(75% 0.093 70);
   --coord-on-light: oklch(48% 0.08 70); --coord-on-dark: oklch(38% 0.08 70);
 }
+
+
+#view-game > * { flex-shrink: 0; }
+
+.heat-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; display: grid; grid-template-columns: repeat(8,1fr); grid-template-rows: repeat(8,1fr); overflow: hidden; border-radius: var(--r-md); }
+
+.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; flex-shrink: 0; }
+.hud .ic { width: 14px; height: 14px; }
+.hud .v { font-weight: 700; }
+.ring { width: 18px; height: 18px; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 3; }
+.ring-fg { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 0.5s var(--ease); stroke-dasharray: 50.27; stroke-dashoffset: 50.27; }
+.pb-result { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(251,191,36,0.18); color: var(--gold); border: 1px solid rgba(251,191,36,0.35); margin-left: 6px; }
+#game-link { display: inline-block; text-align: center; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; padding: 9px; border-radius: var(--r-sm); background: rgba(110,231,183,0.08); border: 1px solid rgba(110,231,183,0.2); margin: 4px 0; }
+#game-link:hover { background: rgba(110,231,183,0.16); }
+#replay-bar { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; background: var(--panel); border-radius: var(--r-md); border: 1px solid rgba(255,255,255,0.06); }
+.rp-btn { background: var(--panel-hi); border: none; color: var(--text); padding: 10px 12px; border-radius: var(--r-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--dur-fast) var(--ease); }
+.rp-btn:hover { background: var(--accent); color: var(--accent-ink); }
+.rp-btn:active { transform: scale(0.92); }
+.rp-exit { background: rgba(248,113,113,0.15); color: var(--danger); }
+#rp-status { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; min-width: 54px; text-align: center; }

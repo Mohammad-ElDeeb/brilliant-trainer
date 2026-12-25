@@ -332,7 +332,7 @@ let dragState = null;
 
 function setupDrag() {
   boardEl.addEventListener("pointerdown", (e) => {
-    if (state.solved) return;
+    if (state.solved || state.replay) return;
     const cell = e.target.closest(".sq");
     if (!cell) return;
     const sq = parseInt(cell.dataset.sq, 10);
@@ -527,10 +527,12 @@ function finishSolved() {
   sfx.win();
   setPrompt("✓ Solved!", "good");
   setVerdict("Solution ✓", "good");
-  setExplanation(pos.x);
+  setExplanation(cleanExplanation(pos.x));
   show("next-btn");
+  show("replay-btn");
   hide("hint-btn");
   hide("reveal-btn");
+  showGameLink(pos);
   state.progress.seen[pos.g + ":" + pos.n] = {
     ok: true,
     fails: state.attempts,
@@ -568,7 +570,8 @@ function revealSolution(msg) {
   const pos = state.current.pos;
   setPrompt(msg, "bad");
   setVerdict("Solution →", "retry");
-  setExplanation(pos.x);
+  setExplanation(cleanExplanation(pos.x));
+  showGameLink(pos);
   state.game.load(pos.f);
   state.lastMove = null;
   try {
@@ -579,6 +582,7 @@ function revealSolution(msg) {
     if (bcell) bcell.classList.add("brilliant");
   } catch (e) { renderBoard(); }
   show("next-btn");
+  show("replay-btn");
   hide("hint-btn");
   hide("reveal-btn");
   state.progress.seen[pos.g + ":" + pos.n] = {
@@ -619,6 +623,117 @@ async function saveHistory(entry) {
 }
 
 // ────────────────────────── Hints ──────────────────────────
+function cleanExplanation(x) {
+  if (!x) return "";
+  const NL = String.fromCharCode(10);
+  const lines = x.split(NL);
+  if (!lines.length) return x;
+  const first = lines[0];
+  const ci = first.indexOf(": ");
+  return [ci >= 0 ? first.slice(ci + 2) : first, ...lines.slice(1)].join(NL);
+}
+
+function showGameLink(pos) {
+  const el = document.getElementById("game-link");
+  if (!el) return;
+  const id = pos.g;
+  if (!id) { el.classList.add("hidden"); return; }
+  el.href = "https://www.chess.com/game/live/" + id;
+  el.textContent = "View full game on Chess.com ↗";
+  el.classList.remove("hidden");
+}
+
+async function getGameShard(shardIdx) {
+  if (!state.gameShardCache) state.gameShardCache = new Map();
+  if (state.gameShardCache.has(shardIdx)) return state.gameShardCache.get(shardIdx);
+  const res = await fetch("data/games/g_" + String(shardIdx).padStart(2, "0") + ".json");
+  const obj = await res.json();
+  state.gameShardCache.set(shardIdx, obj);
+  return obj;
+}
+
+async function getFullGame(legacyId) {
+  const n = parseInt(legacyId, 10);
+  if (!n) return null;
+  const shard = await getGameShard(n % 64);
+  return shard[legacyId] || null;
+}
+
+async function startReplay() {
+  const pos = state.current && state.current.pos;
+  if (!pos || !pos.g) return;
+  const full = await getFullGame(pos.g);
+  if (!full || !full.s) { setPrompt("Full game not available.", "bad"); return; }
+  const sans = full.s.split(" ").filter(Boolean);
+  const DEFAULT = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  const gameStart = full.f || DEFAULT;
+  const g = new Chess(gameStart);
+  const fens = [g.fen()];
+  for (const san of sans) {
+    try { g.move(san); } catch { break; }
+    fens.push(g.fen());
+  }
+  state.replay = { sans, fens, at: 0, playing: false, timer: null };
+  hide("controls");
+  hide("verdict");
+  hide("explanation");
+  show("replay-bar");
+  renderReplayFrame();
+  state.solved = true;
+}
+
+function renderReplayFrame() {
+  const rp = state.replay;
+  if (!rp) return;
+  state.game = new Chess(rp.fens[rp.at]);
+  state.lastMove = null;
+  renderBoard();
+  document.getElementById("rp-status").textContent = rp.at + " / " + rp.sans.length;
+}
+
+function replayStep(dir) {
+  const rp = state.replay;
+  if (!rp) return;
+  const max = rp.sans.length;
+  if (dir === "first") rp.at = 0;
+  else if (dir === "last") rp.at = max;
+  else if (dir === "prev") rp.at = Math.max(0, rp.at - 1);
+  else if (dir === "next") rp.at = Math.min(max, rp.at + 1);
+  renderReplayFrame();
+}
+
+function replayPlay() {
+  const rp = state.replay;
+  if (!rp) return;
+  if (rp.playing) { clearInterval(rp.timer); rp.playing = false; return; }
+  rp.playing = true;
+  rp.timer = setInterval(() => {
+    if (rp.at >= rp.sans.length) { clearInterval(rp.timer); rp.playing = false; return; }
+    rp.at++;
+    renderReplayFrame();
+  }, 700);
+}
+
+function exitReplay() {
+  if (state.replay && state.replay.timer) clearInterval(state.replay.timer);
+  state.replay = null;
+  hide("replay-bar");
+  show("controls");
+  if (state.current) {
+    const pos = state.current.pos;
+    state.game.load(pos.f);
+    try {
+      const mv = state.game.move(pos.m);
+      state.lastMove = { from: algToIdx(mv.from), to: algToIdx(mv.to) };
+      renderBoard();
+      const bcell = _cellBySq(algToIdx(mv.to));
+      if (bcell) bcell.classList.add("brilliant");
+    } catch (e) { renderBoard(); }
+    show("verdict");
+    show("explanation");
+  }
+}
+
 function showHint() {
   const pos = state.current.pos;
   const motifText = {
@@ -636,9 +751,15 @@ function showHint() {
 
 // ────────────────────────── Next position ──────────────────────────
 async function nextPosition() {
+  if (state.replay && state.replay.timer) clearInterval(state.replay.timer);
+  state.replay = null;
+  hide("replay-bar");
+  show("controls");
   hide("verdict");
   hide("explanation");
   hide("next-btn");
+  hide("replay-btn");
+  hide("game-link");
   const tb = document.getElementById("tactic-badges");
   if (tb) tb.classList.add("hidden");
   show("hint-btn");
@@ -675,7 +796,16 @@ async function nextPosition() {
   document.getElementById("opp-elo").textContent = oppElo ? "(" + oppElo + ")" : "";
   document.getElementById("me-name").textContent = meName || "?";
   document.getElementById("me-elo").textContent = meElo ? "(" + meElo + ")" : "";
-  document.getElementById("game-result").textContent = pos.res || "*";
+  const oppRes = document.getElementById("opp-result");
+  const meRes = document.getElementById("me-result");
+  const rr = pos.res || "*";
+  let oppWon = false, meWon = false;
+  if (rr === "1-0") { if (userIsWhite) meWon = true; else oppWon = true; }
+  else if (rr === "0-1") { if (userIsWhite) oppWon = true; else meWon = true; }
+  if (oppWon) { oppRes.textContent = "WON"; oppRes.classList.remove("hidden"); meRes.classList.add("hidden"); }
+  else if (meWon) { meRes.textContent = "WON"; meRes.classList.remove("hidden"); oppRes.classList.add("hidden"); }
+  else { oppRes.classList.add("hidden"); meRes.classList.add("hidden"); }
+  document.getElementById("game-result").textContent = rr;
   const metaBits = [];
   if (pos.t) metaBits.push(pos.t.charAt(0).toUpperCase() + pos.t.slice(1));
   if (pos.eo) metaBits.push(pos.eo);
@@ -944,7 +1074,12 @@ async function loadProgress() {
 
 function applySoundToggle() {
   const btn = document.getElementById("sound-btn");
-  if (btn) btn.textContent = state.soundOn ? "🔊" : "🔇";
+  if (!btn) return;
+  if (state.soundOn) {
+    btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  } else {
+    btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+  }
   sfx.muted = !state.soundOn;
 }
 
@@ -1012,11 +1147,20 @@ async function renderRecentStrip() {
 }
 
 function updateHud() {
-  document.getElementById("xp").textContent = "⚡ " + state.progress.xp;
-  document.getElementById("streak").textContent = "🔥 " + state.progress.streak;
-  document.getElementById("level").textContent = "Lv " + (Math.floor(state.progress.xp / 100) + 1);
-  const rEl = document.getElementById("rating");
-  if (rEl) rEl.textContent = "⭐ " + (state.progress.rating || 1500);
+  const xpEl = document.querySelector("#xp .v");
+  if (xpEl) xpEl.textContent = state.progress.xp;
+  const sn = document.getElementById("streak-num");
+  if (sn) sn.textContent = state.progress.streak;
+  const ring = document.querySelector("#streak circle.ring-fg");
+  if (ring) {
+    const pct = Math.min(1, state.progress.streak / 5);
+    const c = 2 * Math.PI * 8;
+    ring.style.strokeDashoffset = (c * (1 - pct)).toFixed(2);
+  }
+  const lv = document.querySelector("#level .v");
+  if (lv) lv.textContent = "Lv " + (Math.floor(state.progress.xp / 100) + 1);
+  const rEl = document.querySelector("#rating .v");
+  if (rEl) rEl.textContent = state.progress.rating || 1500;
 }
 
 // ────────────────────────── Menu ──────────────────────────
@@ -1088,6 +1232,15 @@ function wire() {
   document.getElementById("dashboard-btn").addEventListener("click", openDashboard);
   document.getElementById("dash-back").addEventListener("click", closeDashboard);
   document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+  document.getElementById("replay-btn").addEventListener("click", startReplay);
+  document.querySelectorAll(".rp-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      const a = b.dataset.rp;
+      if (a === "exit") exitReplay();
+      else if (a === "play") replayPlay();
+      else replayStep(a);
+    });
+  });
   document.getElementById("save-btn").addEventListener("click", toggleSave);
   document.getElementById("heatmap-btn").addEventListener("click", toggleHeatmap);
   const soundBtn = document.getElementById("sound-btn");

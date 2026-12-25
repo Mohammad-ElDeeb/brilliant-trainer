@@ -1,32 +1,33 @@
-brilliant-trainer/index.html 已读完，全文 126 行，往下看：
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#1a1a2e">
+<meta name="theme-color" content="#0f1117">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Brilliant Trainer</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body data-version="v5-2026-12-25">
+<body data-version="v7">
 <div id="app">
   <header id="topbar">
     <div class="hud">
-      <span id="xp" title="XP">⚡ 0</span>
-      <span id="streak" title="Streak">🔥 0</span>
-      <span id="level" title="Level">Lv 1</span>
-      <span id="rating" title="Puzzle Rating">⭐ 1500</span>
+      <span id="xp" title="XP"><svg class="ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><b class="v">0</b></span>
+      <span id="streak" title="Streak">
+        <svg class="ring" viewBox="0 0 20 20"><circle class="ring-bg" cx="10" cy="10" r="8"/><circle class="ring-fg" cx="10" cy="10" r="8"/></svg>
+        <b class="v" id="streak-num">0</b>
+      </span>
+      <span id="level" title="Level"><b class="v">Lv 1</b></span>
+      <span id="rating" title="Puzzle Rating"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><b class="v">1500</b></span>
     </div>
     <div class="tb-buttons">
-      <button id="sound-btn" class="icon-btn" title="Sound">🔊</button>
-      <button id="dashboard-btn" class="icon-btn" title="Dashboard">📊</button>
-      <button id="menu-btn" class="icon-btn" title="Settings">☰</button>
+      <button id="sound-btn" class="icon-btn" title="Sound"></button>
+      <button id="dashboard-btn" class="icon-btn" title="Dashboard"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></button>
+      <button id="menu-btn" class="icon-btn" title="Settings"><svg class="ic" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     </div>
   </header>
 
@@ -35,6 +36,7 @@ brilliant-trainer/index.html 已读完，全文 126 行，往下看：
       <div class="pb-left">
         <span class="pb-avatar">●</span>
         <span class="pb-name" id="opp-name">?</span>
+        <span class="pb-result hidden" id="opp-result"></span>
       </div>
       <span class="pb-elo" id="opp-elo"></span>
     </div>
@@ -50,6 +52,7 @@ brilliant-trainer/index.html 已读完，全文 126 行，往下看：
       <div class="pb-left">
         <span class="pb-avatar">○</span>
         <span class="pb-name" id="me-name">?</span>
+        <span class="pb-result hidden" id="me-result"></span>
       </div>
       <span class="pb-elo" id="me-elo"></span>
     </div>
@@ -57,27 +60,38 @@ brilliant-trainer/index.html 已读完，全文 126 行，往下看：
     <div id="meta-line">
       <span id="game-meta"></span>
       <span id="game-result"></span>
-      <button id="save-btn" class="icon-btn" title="Save">☆</button>
-      <button id="heatmap-btn" class="icon-btn" title="Heatmap">🔥</button>
+      <button id="save-btn" class="icon-btn" title="Save"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+      <button id="heatmap-btn" class="icon-btn" title="Heatmap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
     </div>
 
     <div id="prompt">White to move — find the best move</div>
     <div id="verdict" class="hidden"></div>
-    <div id="tactic-badges" class="hidden"></div>
     <div id="explanation" class="hidden"></div>
+    <a id="game-link" class="hidden" target="_blank" rel="noopener"></a>
 
     <div id="recent-strip" class="hidden"></div>
 
     <div id="controls">
-      <button id="hint-btn" class="btn secondary">💡 Hint</button>
-      <button id="reveal-btn" class="btn secondary">👁 Solution</button>
-      <button id="next-btn" class="btn primary hidden">Next →</button>
+      <button id="hint-btn" class="btn secondary"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Hint</button>
+      <button id="reveal-btn" class="btn secondary"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Solution</button>
+      <button id="replay-btn" class="btn secondary hidden"><svg class="ic" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg> Replay</button>
+      <button id="next-btn" class="btn primary hidden">Next <svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+
+    <div id="replay-bar" class="hidden">
+      <button class="rp-btn" data-rp="first"><svg class="ic" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+      <button class="rp-btn" data-rp="prev"><svg class="ic" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/></svg></button>
+      <button class="rp-btn" data-rp="play"><svg class="ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+      <button class="rp-btn" data-rp="next"><svg class="ic" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/></svg></button>
+      <button class="rp-btn" data-rp="last"><svg class="ic" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+      <span id="rp-status"></span>
+      <button class="rp-btn rp-exit" data-rp="exit"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
   </main>
 
   <main id="view-dashboard" class="hidden">
     <div class="dash-header">
-      <button id="dash-back" class="icon-btn">←</button>
+      <button id="dash-back" class="icon-btn"><svg class="ic" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
       <h2>Dashboard</h2>
     </div>
     <div class="tabs">
@@ -146,9 +160,6 @@ brilliant-trainer/index.html 已读完，全文 126 行，往下看：
     </div>
   </div>
 </div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
-
-
-(全文 126 行都在这儿了)
