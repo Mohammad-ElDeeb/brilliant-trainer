@@ -108,7 +108,7 @@ const state = {
   selectedDiff: "hard",
   selectedMotif: "all",
   selectedPlayer: "all",
-  heatmapOn: false,
+  selectedTime: "all",
   analysis: null,
   players: [],
   userColor: "w",
@@ -125,6 +125,12 @@ const state = {
     seen: {},
   },
   soundOn: true,
+  restartOnMistake: false,
+  srsMode: false,
+  srs: {},
+  dailyGoal: 10,
+  todayCount: 0,
+  todayDate: "",
 };
 
 // ────────────────────────── Helpers ──────────────────────────
@@ -215,14 +221,19 @@ function buildPool() {
     const p = state.players.find(x => x.name === state.selectedPlayer);
     if (p) pIdx = p.id;
   }
+  const tcMap = { bullet: 0, blitz: 1, rapid: 2, other: 3 };
   const pool = [];
   for (let i = 0; i < state.index.length; i++) {
     const entry = state.index[i];
-    const d = entry[0], m = entry[1];
+    const d = entry[0], m = entry[1], et = entry[3];
     const pi = entry.length >= 5 ? entry[4] : null;
     if (dIdx !== null && d !== dIdx) continue;
     if (mIdx !== null && m !== mIdx) continue;
     if (pIdx !== null && pi !== pIdx) continue;
+    if (state.selectedTime !== "all") {
+      const ok = state.selectedTime === "rapid" ? (et === 2 || et === 3) : et === tcMap[state.selectedTime];
+      if (!ok) continue;
+    }
     pool.push(i);
   }
   state.pool = pool;
@@ -281,7 +292,6 @@ function renderBoard() {
 
   applyBoardHighlights();
   renderCoords(flipped);
-  if (state.heatmapOn) paintHeatmap();
 }
 
 function renderCoords(flipped) {
@@ -464,6 +474,7 @@ function evaluateMove(mv) {
       state.userMoves.push(mv.san);
       state.attempts = 0;
       sfx.brilliant();
+      markBrilliant(algToIdx(mv.to));
       setPrompt("✓ " + pos.m + " — brilliant! Watch the continuation…", "good");
       setTimeout(playContinuation, 700);
     } else {
@@ -485,9 +496,28 @@ function evaluateMove(mv) {
   }
 }
 
+
+function restartCurrentPuzzle() {
+  const pos = state.current.pos;
+  state.game.load(pos.f);
+  state.userMoves = [];
+  state.attempts = 0;
+  state.solved = false;
+  state.selSq = null;
+  state.legalTargets = [];
+  state.lastMove = null;
+  renderBoard();
+  const side = state.userColor === "w" ? "White" : "Black";
+  setPrompt(side + " to move — find the best move", "");
+}
+
 function handleWrongMove(mv) {
   state.attempts++;
   sfx.wrong();
+  if (state.restartOnMistake) {
+    restartCurrentPuzzle();
+    return;
+  }
   if (state.attempts >= 3) {
     revealSolution("✗ Not the brilliant move. The solution is shown below.");
   } else {
@@ -561,7 +591,7 @@ function finishSolved() {
     me: state.userColor === "w" ? pos.w : pos.b,
     motif: pos.o,
     eco: pos.e,
-    globalIdx: state.current.globalIdx,
+    globalIdx: state.current.globalIdx, t: pos.t,
   });
 }
 
@@ -578,8 +608,7 @@ function revealSolution(msg) {
     const mv = state.game.move(pos.m);
     state.lastMove = { from: algToIdx(mv.from), to: algToIdx(mv.to) };
     renderBoard();
-    const bcell = _cellBySq(algToIdx(mv.to));
-    if (bcell) bcell.classList.add("brilliant");
+    markBrilliant(algToIdx(mv.to));
   } catch (e) { renderBoard(); }
   show("next-btn");
   show("replay-btn");
@@ -609,8 +638,48 @@ function revealSolution(msg) {
     me: state.userColor === "w" ? pos.w : pos.b,
     motif: pos.o,
     eco: pos.e,
-    globalIdx: state.current.globalIdx,
+    globalIdx: state.current.globalIdx, t: pos.t,
   });
+}
+
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function bumpDaily() {
+  const t = todayStr();
+  if (state.todayDate !== t) { state.todayDate = t; state.todayCount = 0; }
+  state.todayCount++;
+  try { dbSet("prefs", "daily", { date: state.todayDate, count: state.todayCount }); } catch (e) {}
+  updateDailyBar();
+}
+
+function updateDailyBar() {
+  const el = document.getElementById("daily-goal-bar");
+  if (!el) return;
+  const goal = state.dailyGoal || 0;
+  const pct = goal ? Math.min(100, state.todayCount / goal * 100) : 0;
+  el.innerHTML = '<div class="daily-goal-fill" style="width:' + pct.toFixed(0) + '%"></div>';
+}
+
+function updateSrs(key, gi, q) {
+  if (!state.srs) state.srs = {};
+  const s = state.srs[key] || { ease: 2.5, interval: 0, reps: 0, due: 0, gi };
+  if (q < 3) {
+    s.reps = 0;
+    s.interval = 1;
+  } else {
+    s.reps++;
+    if (s.reps === 1) s.interval = 1;
+    else if (s.reps === 2) s.interval = 3;
+    else s.interval = Math.round(s.interval * s.ease);
+    s.ease = Math.max(1.3, s.ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+  }
+  s.due = Date.now() + s.interval * 86400000;
+  state.srs[key] = s;
+  try { dbSet("srs", "all", state.srs); } catch (e) {}
 }
 
 async function saveHistory(entry) {
@@ -623,6 +692,18 @@ async function saveHistory(entry) {
 }
 
 // ────────────────────────── Hints ──────────────────────────
+
+function markBrilliant(sq) {
+  const cell = _cellBySq(sq);
+  if (!cell) return;
+  cell.querySelectorAll(".brilliant-badge").forEach(b => b.remove());
+  const img = document.createElement("img");
+  img.src = "assets/brilliant.svg";
+  img.className = "brilliant-badge";
+  img.alt = "!!";
+  cell.appendChild(img);
+}
+
 function cleanExplanation(x) {
   if (!x) return "";
   const NL = String.fromCharCode(10);
@@ -774,11 +855,21 @@ async function nextPosition() {
   const pool = state.pool;
   if (!pool.length) { setPrompt("No positions match filters.", "bad"); return; }
   let idx;
-  for (let tries = 0; tries < 20; tries++) {
-    idx = pool[Math.floor(Math.random() * pool.length)];
-    const pos = await getPosition(idx);
-    const seenKey = pos.g + ":" + pos.n;
-    if (!state.progress.seen[seenKey]) break;
+  if (state.srsMode && state.srs) {
+    const now = Date.now();
+    const dueKeys = Object.keys(state.srs).filter(k => state.srs[k].due <= now);
+    if (dueKeys.length) {
+      const k = dueKeys[Math.floor(Math.random() * dueKeys.length)];
+      idx = state.srs[k].gi;
+    }
+  }
+  if (idx === undefined) {
+    for (let tries = 0; tries < 20; tries++) {
+      idx = pool[Math.floor(Math.random() * pool.length)];
+      const pos = await getPosition(idx);
+      const seenKey = pos.g + ":" + pos.n;
+      if (!state.progress.seen[seenKey]) break;
+    }
   }
   const pos = await getPosition(idx);
   state.current = { globalIdx: idx, pos };
@@ -796,6 +887,10 @@ async function nextPosition() {
   document.getElementById("opp-elo").textContent = oppElo ? "(" + oppElo + ")" : "";
   document.getElementById("me-name").textContent = meName || "?";
   document.getElementById("me-elo").textContent = meElo ? "(" + meElo + ")" : "";
+  const oppQ = document.getElementById("opp-queen");
+  const meQ = document.getElementById("me-queen");
+  if (oppQ) oppQ.style.backgroundImage = "url(assets/pieces/" + (userIsWhite ? "b" : "w") + "Q.svg)";
+  if (meQ) meQ.style.backgroundImage = "url(assets/pieces/" + (userIsWhite ? "w" : "b") + "Q.svg)";
   const oppRes = document.getElementById("opp-result");
   const meRes = document.getElementById("me-result");
   const rr = pos.res || "*";
@@ -827,7 +922,6 @@ async function nextPosition() {
   const side = state.userColor === "w" ? "White" : "Black";
   setPrompt(side + " to move — find the best move", "");
   renderBoard();
-  if (state.heatmapOn) paintHeatmap();
 }
 
 // ────────────────────────── Save / Heatmap ──────────────────────────
@@ -854,42 +948,7 @@ async function toggleSave() {
   }
 }
 
-async function paintHeatmap() {
-  const wrap = document.getElementById("board-wrap");
-  let overlay = wrap.querySelector(".heat-overlay");
-  if (!state.heatmapOn) { if (overlay) overlay.remove(); return; }
-  const analysis = await loadAnalysis();
-  if (!analysis) return;
-  if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.className = "heat-overlay";
-    wrap.appendChild(overlay);
-  }
-  const heat = analysis.global ? analysis.global.to_heat : {};
-  const max = Math.max(1, ...Object.values(heat));
-  const flipped = state.userColor === "b";
-  overlay.innerHTML = "";
-  overlay.style.display = "grid";
-  overlay.style.gridTemplateColumns = "repeat(8, 1fr)";
-  overlay.style.gridTemplateRows = "repeat(8, 1fr)";
-  for (let vr = 0; vr < 8; vr++) {
-    const rankIdx = flipped ? 7 - vr : vr;
-    for (let vf = 0; vf < 8; vf++) {
-      const fileIdx = flipped ? 7 - vf : vf;
-      const sq = (7 - rankIdx) * 8 + fileIdx;
-      const v = heat[sq] || 0;
-      const cell = document.createElement("div");
-      cell.style.background = "rgba(255, 60, 60, " + (v / max * 0.6).toFixed(2) + ")";
-      overlay.appendChild(cell);
-    }
-  }
-}
 
-async function toggleHeatmap() {
-  state.heatmapOn = !state.heatmapOn;
-  document.getElementById("heatmap-btn").classList.toggle("active", state.heatmapOn);
-  await paintHeatmap();
-}
 
 // ────────────────────────── Dashboard ──────────────────────────
 function openDashboard() {
@@ -901,7 +960,6 @@ function openDashboard() {
 function closeDashboard() {
   show("view-game");
   hide("view-dashboard");
-  if (state.heatmapOn) paintHeatmap();
 }
 
 function switchTab(tab) {
@@ -916,7 +974,10 @@ function switchTab(tab) {
 
 async function renderStats() {
   const el = document.getElementById("tab-stats");
-  const hist = (await dbGet("history", "all")) || [];
+  let hist = (await dbGet("history", "all")) || [];
+  if (state.selectedTime !== "all") {
+    hist = hist.filter(h => state.selectedTime === "rapid" ? (h.t === "rapid" || h.t === "other") : h.t === state.selectedTime);
+  }
   const solved = hist.filter(h => h.ok).length;
   const failed = hist.filter(h => !h.ok).length;
   const total = hist.length;
@@ -973,6 +1034,9 @@ async function renderPlayerDetail(playerName) {
   const total = pHist.length;
   const pct = total ? Math.round(solved / total * 100) : 0;
 
+  const totalBrilliants = p ? p.count : 0;
+  const solvedUnique = new Set(pHist.filter(h => h.ok).map(h => h.key)).size;
+  const pctSolved = totalBrilliants ? (solvedUnique / totalBrilliants * 100) : 0;
   let openingsHtml = "";
   if (pData && pData.top_openings) {
     openingsHtml = pData.top_openings.slice(0, 10).map(o =>
@@ -993,7 +1057,10 @@ async function renderPlayerDetail(playerName) {
       '<button class="btn-tiny" id="filter-player" data-player="' + playerName + '">Filter pool</button>' +
     '</div>' +
     '<div class="stat-card">' +
-      '<div class="stat-row"><b>Positions available</b><b>' + (p ? p.count.toLocaleString() : 0) + '</b></div>' +
+      '<div class="stat-row"><b>Total brilliants</b><b>' + totalBrilliants.toLocaleString() + '</b></div>' +
+      '<div class="stat-row"><b>You solved</b><b class="good">' + solvedUnique + '</b></div>' +
+      '<div class="progress"><div class="progress-bar" style="width:' + pctSolved.toFixed(1) + '%"></div></div>' +
+      '<div class="stat-row"><b>Solved ratio</b><b class="good">' + pctSolved.toFixed(1) + '%</b></div>' +
       '<div class="stat-row"><b>Your attempts</b><b>' + total + '</b></div>' +
       '<div class="stat-row"><b>Success rate</b><b class="' + (pct >= 60 ? "good" : "bad") + '">' + pct + '%</b></div>' +
     '</div>' +
@@ -1174,6 +1241,15 @@ function openMenu() {
   if (themeSel) themeSel.value = document.documentElement.getAttribute("data-board") || "default";
   const seen = Object.keys(state.progress.seen).length;
   document.getElementById("stat-line").textContent = "Seen: " + seen + " / " + state.index.length + " positions · " + APP_VERSION;
+  let dgBar = document.getElementById("daily-goal-bar");
+  if (!dgBar) {
+    dgBar = document.createElement("div");
+    dgBar.id = "daily-goal-bar";
+    dgBar.className = "daily-goal-bar";
+    const sl = document.getElementById("stat-line");
+    if (sl && sl.parentNode) sl.parentNode.insertBefore(dgBar, sl.nextSibling);
+  }
+  updateDailyBar();
 }
 function closeMenu() {
   state.selectedDiff = document.getElementById("diff-select").value;
@@ -1241,8 +1317,33 @@ function wire() {
       else replayStep(a);
     });
   });
+  document.querySelectorAll(".tc-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".tc-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.selectedTime = b.dataset.tc;
+      buildPool();
+      renderStats();
+      try { dbSet("prefs", "time", state.selectedTime); } catch (e) {}
+    });
+  });
   document.getElementById("save-btn").addEventListener("click", toggleSave);
-  document.getElementById("heatmap-btn").addEventListener("click", toggleHeatmap);
+  const restartCb = document.getElementById("restart-on-mistake");
+  if (restartCb) restartCb.addEventListener("change", async () => {
+    state.restartOnMistake = restartCb.checked;
+    try { await dbSet("prefs", "restartOnMistake", state.restartOnMistake); } catch (e) {}
+  });
+  const srsCb = document.getElementById("srs-mode");
+  if (srsCb) srsCb.addEventListener("change", async () => {
+    state.srsMode = srsCb.checked;
+    try { await dbSet("prefs", "srsMode", state.srsMode); } catch (e) {}
+  });
+  const dgSel = document.getElementById("daily-goal-select");
+  if (dgSel) dgSel.addEventListener("change", async () => {
+    state.dailyGoal = parseInt(dgSel.value, 10) || 0;
+    try { await dbSet("prefs", "dailyGoal", state.dailyGoal); } catch (e) {}
+    updateDailyBar();
+  });
   const soundBtn = document.getElementById("sound-btn");
   if (soundBtn) soundBtn.addEventListener("click", toggleSound);
   const themeSel = document.getElementById("theme-select");
@@ -1264,6 +1365,38 @@ async function boot() {
     if (t && t !== "default") document.documentElement.setAttribute("data-board", t);
     const ts = document.getElementById("theme-select");
     if (ts && t) ts.value = t;
+    const time = await dbGet("prefs", "time");
+    if (time) {
+      state.selectedTime = time;
+      document.querySelectorAll(".tc-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tc === time);
+      });
+    }
+    const rom = await dbGet("prefs", "restartOnMistake");
+    if (rom !== undefined) {
+      state.restartOnMistake = !!rom;
+      const cb = document.getElementById("restart-on-mistake");
+      if (cb) cb.checked = state.restartOnMistake;
+    }
+    const sm = await dbGet("prefs", "srsMode");
+    if (sm !== undefined) {
+      state.srsMode = !!sm;
+      const cb = document.getElementById("srs-mode");
+      if (cb) cb.checked = state.srsMode;
+    }
+    const dg = await dbGet("prefs", "dailyGoal");
+    if (dg !== undefined) {
+      state.dailyGoal = dg;
+      const sel = document.getElementById("daily-goal-select");
+      if (sel) sel.value = String(dg);
+    }
+    const daily = await dbGet("prefs", "daily");
+    if (daily && daily.date === todayStr()) {
+      state.todayDate = daily.date;
+      state.todayCount = daily.count || 0;
+    }
+    const srs = await dbGet("srs", "all");
+    if (srs) state.srs = srs;
   } catch (e) {}
   wire();
   await loadProgress();
@@ -1273,6 +1406,7 @@ async function boot() {
   buildPool();
   await nextPosition();
   await renderRecentStrip();
+  updateDailyBar();
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW:", e));
   }

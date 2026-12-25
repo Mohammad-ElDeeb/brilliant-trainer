@@ -34,7 +34,7 @@
   <main id="view-game">
     <div id="player-bar-top" class="player-bar">
       <div class="pb-left">
-        <span class="pb-avatar">●</span>
+        <span class="pb-queen" id="opp-queen"></span>
         <span class="pb-name" id="opp-name">?</span>
         <span class="pb-result hidden" id="opp-result"></span>
       </div>
@@ -50,7 +50,7 @@
 
     <div id="player-bar-bottom" class="player-bar">
       <div class="pb-left">
-        <span class="pb-avatar">○</span>
+        <span class="pb-queen" id="me-queen"></span>
         <span class="pb-name" id="me-name">?</span>
         <span class="pb-result hidden" id="me-result"></span>
       </div>
@@ -61,7 +61,6 @@
       <span id="game-meta"></span>
       <span id="game-result"></span>
       <button id="save-btn" class="icon-btn" title="Save"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-      <button id="heatmap-btn" class="icon-btn" title="Heatmap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
     </div>
 
     <div id="prompt">White to move — find the best move</div>
@@ -99,6 +98,12 @@
       <button class="tab" data-tab="players">Players</button>
       <button class="tab" data-tab="history">History</button>
       <button class="tab" data-tab="saved">Saved</button>
+    </div>
+    <div class="tc-filter" id="tc-filter">
+      <button class="tc-btn active" data-tc="all">All</button>
+      <button class="tc-btn" data-tc="bullet">Bullet</button>
+      <button class="tc-btn" data-tc="blitz">Blitz</button>
+      <button class="tc-btn" data-tc="rapid">Classic</button>
     </div>
     <div id="tab-stats" class="tab-content"></div>
     <div id="tab-players" class="tab-content hidden"></div>
@@ -148,6 +153,21 @@
           <option value="charcoal">Charcoal</option>
           <option value="khaki">Khaki</option>
           <option value="tan">Tan</option>
+        </select>
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="restart-on-mistake"> Restart puzzle on wrong move
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="srs-mode"> Spaced repetition mode (SRS)
+      </label>
+      <label>Daily goal
+        <select id="daily-goal-select">
+          <option value="0">Off</option>
+          <option value="5">5 puzzles</option>
+          <option value="10" selected>10 puzzles</option>
+          <option value="20">20 puzzles</option>
+          <option value="30">30 puzzles</option>
         </select>
       </label>
       <div class="menu-actions">

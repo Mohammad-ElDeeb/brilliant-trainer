@@ -5,64 +5,64 @@
       "total_brilliants": 20836,
       "top_openings": [
         {
-          "opening": "Kings Indian Defense",
-          "count": 1719
+          "opening": "Sicilian Defense",
+          "count": 2356
         },
         {
-          "opening": "Queens Pawn Opening",
+          "opening": "Kings Indian",
+          "count": 2064
+        },
+        {
+          "opening": "Queens Pawn",
           "count": 1646
         },
         {
-          "opening": "Caro Kann Defense",
+          "opening": "Caro Kann",
           "count": 1206
         },
         {
-          "opening": "Ruy Lopez Opening",
+          "opening": "Indian Game",
+          "count": 1110
+        },
+        {
+          "opening": "French Defense",
+          "count": 1107
+        },
+        {
+          "opening": "Reti Opening",
+          "count": 1080
+        },
+        {
+          "opening": "English Opening",
+          "count": 1026
+        },
+        {
+          "opening": "Ruy Lopez",
           "count": 950
         },
         {
-          "opening": "Alapin Sicilian Defense",
+          "opening": "Alapin Sicilian",
           "count": 835
         },
         {
-          "opening": "Sicilian Defense Open",
-          "count": 687
+          "opening": "Modern Defense",
+          "count": 816
         },
         {
-          "opening": "Queens Gambit Declined",
-          "count": 527
+          "opening": "Pirc Defense",
+          "count": 610
         },
         {
-          "opening": "Four Knights Game",
+          "opening": "Queens Gambit",
+          "count": 596
+        },
+        {
+          "opening": "Four Knights",
           "count": 514
         },
         {
-          "opening": "Modern Defense Standard",
-          "count": 504
-        },
-        {
-          "opening": "Nimzowitsch Larsen Attack",
+          "opening": "Nimzowitsch Larsen",
           "count": 478
-        },
-        {
-          "opening": "Sicilian Defense Canal",
-          "count": 356
-        },
-        {
-          "opening": "Kings Indian Attack",
-          "count": 345
-        },
-        {
-          "opening": "Reti Opening Kings",
-          "count": 335
-        },
-        {
-          "opening": "French Defense Advance",
-          "count": 266
-        },
-        {
-          "opening": "Sicilian Defense Nyezhmetdinov",
-          "count": 260
         }
       ],
       "repeated_positions": [
@@ -425,64 +425,64 @@
       "total_brilliants": 1288,
       "top_openings": [
         {
-          "opening": "Kings Indian Defense",
-          "count": 60
+          "opening": "Sicilian Defense",
+          "count": 201
         },
         {
-          "opening": "Queens Pawn Opening",
+          "opening": "English Opening",
+          "count": 107
+        },
+        {
+          "opening": "French Defense",
+          "count": 95
+        },
+        {
+          "opening": "Indian Game",
+          "count": 91
+        },
+        {
+          "opening": "Kings Indian",
+          "count": 85
+        },
+        {
+          "opening": "Queens Gambit",
+          "count": 57
+        },
+        {
+          "opening": "Queens Pawn",
           "count": 56
         },
         {
-          "opening": "Sicilian Defense Open",
-          "count": 55
-        },
-        {
-          "opening": "Caro Kann Defense",
+          "opening": "Caro Kann",
           "count": 53
         },
         {
-          "opening": "Queens Gambit Declined",
-          "count": 52
-        },
-        {
-          "opening": "Ruy Lopez Opening",
+          "opening": "Ruy Lopez",
           "count": 46
         },
         {
-          "opening": "Nimzo Indian Defense",
+          "opening": "Modern Defense",
           "count": 36
         },
         {
-          "opening": "Closed Sicilian Defense",
+          "opening": "Nimzo Indian",
+          "count": 36
+        },
+        {
+          "opening": "Reti Opening",
+          "count": 31
+        },
+        {
+          "opening": "Closed Sicilian",
           "count": 30
         },
         {
-          "opening": "Sicilian Defense Nyezhmetdinov",
-          "count": 27
-        },
-        {
-          "opening": "Kings Indian Attack",
-          "count": 25
-        },
-        {
-          "opening": "Sicilian Defense Kan",
-          "count": 25
-        },
-        {
-          "opening": "Nimzowitsch Larsen Attack",
+          "opening": "Nimzowitsch Larsen",
           "count": 23
         },
         {
-          "opening": "English Opening Symmetrical",
+          "opening": "Slav Defense",
           "count": 22
-        },
-        {
-          "opening": "Sicilian Defense Canal",
-          "count": 20
-        },
-        {
-          "opening": "Indian Game East",
-          "count": 19
         }
       ],
       "repeated_positions": [
@@ -674,64 +674,64 @@
       "total_brilliants": 10969,
       "top_openings": [
         {
-          "opening": "Nimzowitsch Larsen Attack",
+          "opening": "Modern Defense",
+          "count": 1414
+        },
+        {
+          "opening": "Reti Opening",
+          "count": 974
+        },
+        {
+          "opening": "Sicilian Defense",
+          "count": 820
+        },
+        {
+          "opening": "Nimzowitsch Larsen",
           "count": 752
         },
         {
-          "opening": "Caro Kann Defense",
+          "opening": "Caro Kann",
           "count": 718
         },
         {
-          "opening": "Modern Defense Standard",
-          "count": 656
+          "opening": "English Opening",
+          "count": 536
         },
         {
-          "opening": "Modern Defense with",
-          "count": 504
+          "opening": "Kings Indian",
+          "count": 485
         },
         {
-          "opening": "Closed Sicilian Defense",
+          "opening": "Indian Game",
+          "count": 475
+        },
+        {
+          "opening": "French Defense",
+          "count": 443
+        },
+        {
+          "opening": "Closed Sicilian",
           "count": 385
         },
         {
-          "opening": "Queens Pawn Opening",
+          "opening": "Queens Pawn",
           "count": 367
         },
         {
-          "opening": "Kings Indian Defense",
-          "count": 341
+          "opening": "Queens Gambit",
+          "count": 320
         },
         {
-          "opening": "Bishops Opening Berlin",
-          "count": 309
+          "opening": "Bishops Opening",
+          "count": 311
         },
         {
-          "opening": "Ruy Lopez Opening",
+          "opening": "Ruy Lopez",
           "count": 303
         },
         {
-          "opening": "Queens Gambit Declined",
-          "count": 281
-        },
-        {
-          "opening": "Reti Opening Nimzowitsch",
-          "count": 252
-        },
-        {
-          "opening": "Indian Game Knights",
-          "count": 246
-        },
-        {
-          "opening": "Sicilian Defense Open",
-          "count": 196
-        },
-        {
-          "opening": "Reti Opening Kingside",
-          "count": 184
-        },
-        {
-          "opening": "Reti Opening Nimzo",
-          "count": 157
+          "opening": "Scandinavian Defense",
+          "count": 218
         }
       ],
       "repeated_positions": [
@@ -1058,64 +1058,64 @@
       "total_brilliants": 16702,
       "top_openings": [
         {
-          "opening": "Caro Kann Defense",
+          "opening": "Sicilian Defense",
+          "count": 2850
+        },
+        {
+          "opening": "Caro Kann",
           "count": 1812
         },
         {
-          "opening": "Kings Pawn Opening",
-          "count": 1192
-        },
-        {
-          "opening": "Sicilian Defense Open",
-          "count": 967
-        },
-        {
-          "opening": "Sicilian Defense Smith",
-          "count": 956
+          "opening": "French Defense",
+          "count": 1430
         },
         {
           "opening": "Englund Gambit",
-          "count": 749
+          "count": 1412
         },
         {
-          "opening": "Englund Gambit 2.dxe5",
-          "count": 663
+          "opening": "Kings Pawn",
+          "count": 1192
         },
         {
-          "opening": "Modern Defense with",
-          "count": 576
+          "opening": "Scandinavian Defense",
+          "count": 823
         },
         {
-          "opening": "French Defense Tarrasch",
-          "count": 523
+          "opening": "Modern Defense",
+          "count": 718
         },
         {
           "opening": "Reti Opening",
-          "count": 454
+          "count": 575
         },
         {
-          "opening": "French Defense Rubinstein",
-          "count": 445
+          "opening": "Alekhines Defense",
+          "count": 542
         },
         {
-          "opening": "Alapin Sicilian Defense",
+          "opening": "Alapin Sicilian",
           "count": 434
         },
         {
-          "opening": "Scandinavian Defense Mieses",
-          "count": 430
+          "opening": "Pirc Defense",
+          "count": 394
         },
         {
-          "opening": "Nimzowitsch Larsen Attack",
+          "opening": "Nimzowitsch Larsen",
           "count": 374
         },
         {
-          "opening": "Kings Fianchetto Opening",
-          "count": 292
+          "opening": "Scotch Game",
+          "count": 369
         },
         {
-          "opening": "Alekhines Defense Two",
-          "count": 264
+          "opening": "English Opening",
+          "count": 343
+        },
+        {
+          "opening": "Kings Fianchetto",
+          "count": 292
         }
       ],
       "repeated_positions": [
@@ -1478,64 +1478,64 @@
       "total_brilliants": 11589,
       "top_openings": [
         {
-          "opening": "Caro Kann Defense",
+          "opening": "Sicilian Defense",
+          "count": 1726
+        },
+        {
+          "opening": "Caro Kann",
           "count": 1146
         },
         {
-          "opening": "Queens Pawn Opening",
+          "opening": "Scotch Game",
+          "count": 953
+        },
+        {
+          "opening": "Queens Pawn",
           "count": 804
         },
         {
-          "opening": "Sicilian Defense Open",
-          "count": 733
+          "opening": "Nimzowitsch Defense",
+          "count": 736
         },
         {
-          "opening": "Nimzowitsch Defense Kennedy",
-          "count": 576
+          "opening": "French Defense",
+          "count": 730
         },
         {
-          "opening": "Scotch Game Scotch",
-          "count": 457
+          "opening": "Italian Game",
+          "count": 495
         },
         {
           "opening": "Scandinavian Defense",
-          "count": 450
+          "count": 489
         },
         {
-          "opening": "French Defense Knight",
-          "count": 443
-        },
-        {
-          "opening": "Giuoco Piano Game",
+          "opening": "Giuoco Piano",
           "count": 362
         },
         {
-          "opening": "Kings Pawn Opening",
+          "opening": "Indian Game",
+          "count": 321
+        },
+        {
+          "opening": "Kings Gambit",
+          "count": 315
+        },
+        {
+          "opening": "Kings Pawn",
           "count": 295
         },
         {
-          "opening": "Kings Gambit Declined",
-          "count": 292
+          "opening": "Reti Opening",
+          "count": 289
         },
         {
-          "opening": "Indian Game Black",
-          "count": 286
+          "opening": "Englund Gambit",
+          "count": 278
         },
         {
-          "opening": "Scotch Game Dubois",
-          "count": 267
-        },
-        {
-          "opening": "Ruy Lopez Opening",
+          "opening": "Ruy Lopez",
           "count": 256
-        },
-        {
-          "opening": "Four Knights Game",
-          "count": 233
-        },
-        {
-          "opening": "Englund Gambit 2.dxe5",
-          "count": 226
         }
       ],
       "repeated_positions": [
@@ -1898,64 +1898,64 @@
       "total_brilliants": 2827,
       "top_openings": [
         {
-          "opening": "Sicilian Defense Open",
-          "count": 313
+          "opening": "Sicilian Defense",
+          "count": 561
         },
         {
-          "opening": "Caro Kann Defense",
+          "opening": "English Opening",
+          "count": 274
+        },
+        {
+          "opening": "Caro Kann",
           "count": 269
         },
         {
-          "opening": "Queens Gambit Declined",
-          "count": 149
+          "opening": "Queens Gambit",
+          "count": 181
         },
         {
-          "opening": "Ruy Lopez Opening",
+          "opening": "Kings Indian",
+          "count": 138
+        },
+        {
+          "opening": "Ruy Lopez",
           "count": 119
         },
         {
-          "opening": "Kings Indian Defense",
-          "count": 100
+          "opening": "French Defense",
+          "count": 110
         },
         {
-          "opening": "Queens Pawn Opening",
+          "opening": "Slav Defense",
+          "count": 96
+        },
+        {
+          "opening": "Queens Pawn",
           "count": 93
         },
         {
-          "opening": "Queens Indian Defense",
+          "opening": "Scandinavian Defense",
+          "count": 90
+        },
+        {
+          "opening": "Indian Game",
           "count": 71
         },
         {
-          "opening": "Scandinavian Defense Modern",
+          "opening": "Queens Indian",
+          "count": 71
+        },
+        {
+          "opening": "Nimzo Indian",
           "count": 61
         },
         {
-          "opening": "Slav Defense Modern",
-          "count": 61
-        },
-        {
-          "opening": "Nimzo Indian Defense",
-          "count": 61
-        },
-        {
-          "opening": "English Opening Symmetrical",
-          "count": 54
-        },
-        {
-          "opening": "French Defense Advance",
+          "opening": "Reti Opening",
           "count": 48
         },
         {
-          "opening": "English Opening Anglo",
+          "opening": "Modern Defense",
           "count": 47
-        },
-        {
-          "opening": "English Opening Four",
-          "count": 44
-        },
-        {
-          "opening": "Alapin Sicilian Defense",
-          "count": 42
         }
       ],
       "repeated_positions": [
@@ -2258,124 +2258,124 @@
   "global": {
     "top_openings": [
       {
-        "opening": "Caro Kann Defense",
+        "opening": "Sicilian Defense",
+        "count": 8514
+      },
+      {
+        "opening": "Caro Kann",
         "count": 5204
       },
       {
-        "opening": "Queens Pawn Opening",
+        "opening": "French Defense",
+        "count": 3915
+      },
+      {
+        "opening": "Modern Defense",
+        "count": 3186
+      },
+      {
+        "opening": "Queens Pawn",
         "count": 3114
       },
       {
-        "opening": "Sicilian Defense Open",
-        "count": 2951
-      },
-      {
-        "opening": "Kings Indian Defense",
-        "count": 2278
-      },
-      {
-        "opening": "Nimzowitsch Larsen Attack",
-        "count": 1752
-      },
-      {
-        "opening": "Kings Pawn Opening",
-        "count": 1732
-      },
-      {
-        "opening": "Ruy Lopez Opening",
-        "count": 1675
-      },
-      {
-        "opening": "Alapin Sicilian Defense",
-        "count": 1453
-      },
-      {
-        "opening": "Modern Defense Standard",
-        "count": 1430
-      },
-      {
-        "opening": "Modern Defense with",
-        "count": 1310
-      },
-      {
-        "opening": "Queens Gambit Declined",
-        "count": 1127
-      },
-      {
-        "opening": "Sicilian Defense Smith",
-        "count": 1033
-      },
-      {
-        "opening": "Four Knights Game",
-        "count": 956
-      },
-      {
-        "opening": "Englund Gambit 2.dxe5",
-        "count": 926
-      },
-      {
-        "opening": "French Defense Tarrasch",
-        "count": 862
-      },
-      {
-        "opening": "Closed Sicilian Defense",
-        "count": 843
-      },
-      {
-        "opening": "Scandinavian Defense Mieses",
-        "count": 834
-      },
-      {
-        "opening": "Englund Gambit",
-        "count": 808
-      },
-      {
-        "opening": "French Defense Rubinstein",
-        "count": 775
-      },
-      {
-        "opening": "Giuoco Piano Game",
-        "count": 709
-      },
-      {
-        "opening": "Nimzowitsch Defense Kennedy",
-        "count": 677
-      },
-      {
         "opening": "Reti Opening",
-        "count": 676
+        "count": 2997
       },
       {
-        "opening": "Kings Indian Attack",
-        "count": 618
+        "opening": "Kings Indian",
+        "count": 2896
       },
       {
-        "opening": "Kings Fianchetto Opening",
-        "count": 567
+        "opening": "English Opening",
+        "count": 2510
       },
       {
-        "opening": "Bishops Opening Berlin",
-        "count": 558
-      },
-      {
-        "opening": "French Defense Knight",
-        "count": 554
-      },
-      {
-        "opening": "Indian Game Knights",
-        "count": 548
-      },
-      {
-        "opening": "Scotch Game Scotch",
-        "count": 513
-      },
-      {
-        "opening": "Sicilian Defense Canal",
-        "count": 477
+        "opening": "Indian Game",
+        "count": 2188
       },
       {
         "opening": "Scandinavian Defense",
-        "count": 472
+        "count": 2024
+      },
+      {
+        "opening": "Nimzowitsch Larsen",
+        "count": 1752
+      },
+      {
+        "opening": "Englund Gambit",
+        "count": 1735
+      },
+      {
+        "opening": "Kings Pawn",
+        "count": 1732
+      },
+      {
+        "opening": "Ruy Lopez",
+        "count": 1675
+      },
+      {
+        "opening": "Pirc Defense",
+        "count": 1466
+      },
+      {
+        "opening": "Alapin Sicilian",
+        "count": 1453
+      },
+      {
+        "opening": "Scotch Game",
+        "count": 1445
+      },
+      {
+        "opening": "Queens Gambit",
+        "count": 1311
+      },
+      {
+        "opening": "Alekhines Defense",
+        "count": 1246
+      },
+      {
+        "opening": "Nimzowitsch Defense",
+        "count": 1070
+      },
+      {
+        "opening": "Four Knights",
+        "count": 956
+      },
+      {
+        "opening": "Closed Sicilian",
+        "count": 843
+      },
+      {
+        "opening": "Bishops Opening",
+        "count": 712
+      },
+      {
+        "opening": "Giuoco Piano",
+        "count": 709
+      },
+      {
+        "opening": "Italian Game",
+        "count": 686
+      },
+      {
+        "opening": "Vienna Game",
+        "count": 672
+      },
+      {
+        "opening": "Owens Defense",
+        "count": 589
+      },
+      {
+        "opening": "Kings Fianchetto",
+        "count": 567
+      },
+      {
+        "opening": "Kings Gambit",
+        "count": 530
+      },
+      {
+        "opening": "Nimzo Indian",
+        "count": 465
       }
     ],
     "from_heat": {
